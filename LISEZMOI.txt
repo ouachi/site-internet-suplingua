@@ -12,3 +12,6 @@ PAIEMENT STRIPE
 4. Essayez d'abord avec des liens de test, puis remplacez-les par les liens réels.
 Le numéro de proposition apparaît dans Stripe comme référence client (client_reference_id).
 La page merci.html ne prouve pas un paiement : vérifiez toujours dans Stripe.
+
+LANGUES
+Envoyez aussi le dossier en/ : il contient la version anglaise. Le lien Français / English figure en haut de chaque page.

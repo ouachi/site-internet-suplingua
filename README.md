@@ -31,3 +31,10 @@ python3 page.py
 ## Clés et mots de passe
 
 Ne mettez jamais de clé secrète (`sk_...`) ni de mot de passe dans ce dépôt. Les liens de paiement Stripe sont publics et peuvent y figurer.
+
+## Langues et accessibilité
+
+Le site existe en français (racine) et en anglais (`en/`). Chaque texte est écrit une seule fois dans `src/`, sous la forme `[[français||english]]`. Les textes affichés par le script sont dans `TEXTES`, au début de `src/site.js`.
+Pour ajouter une langue, complétez `LANGUES` et les pages dans `build.py`, chaque `[[...]]` et `TEXTES`. La génération s'arrête si une traduction manque.
+
+Le site vise le niveau AA des WCAG 2.2. À conserver lors des modifications : une étiquette par champ, un contraste suffisant, l'utilisation au clavier et la page `accessibilite.html` à jour.

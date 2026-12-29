@@ -1,27 +1,28 @@
 <section class="band or tete">
   <div class="duo haut">
-    <div><h1>Parlons de votre projet</h1>
-    <p>Une question sur une formation, un tarif, un examen ou un besoin d'entreprise ? Écrivez-nous.</p>
+    <div><h1>[[Parlons de votre projet||Let's talk about your project]]</h1>
+    <p>[[Une question sur une formation, un tarif, un examen ou un besoin d'entreprise ? Écrivez-nous.||A question about a course, a price, an exam or training for your company? Write to us.]]</p>
     <p class="adresse"><a href="mailto:contact@suplingua.com">contact@suplingua.com</a></p>
-    <p><button type="button" class="btn trait" data-copie="contact@suplingua.com">Copier l'adresse</button></p></div>
-    <form id="f-cont" class="carte" data-sujet="Message depuis le site">
-      <label class="large">Sujet<select id="c-suj" name="Sujet"><option>Renseignement sur une formation</option><option>Demande de tarif</option><option>Formation en entreprise</option><option>Autre demande</option></select></label>
-      <label class="large">Nom<input id="c-nom" name="Nom" autocomplete="name" required></label>
-      <label class="large">Email<input id="c-mail" type="email" name="Email" autocomplete="email" required></label>
-      <label class="large">Message<textarea id="c-msg" name="Message" rows="5" required></textarea></label>
-      <label class="large ok"><input type="checkbox" id="c-ok" required><span>J'accepte que Suplingua utilise ces informations pour me répondre.</span></label>
-      <button class="btn plein">Envoyer le message</button>
-      <div class="retour large" role="status" hidden></div>
+    <p><button type="button" class="btn trait" data-copie="contact@suplingua.com">[[Copier l'adresse||Copy the address]]</button></p></div>
+    <form id="f-cont" class="carte" data-sujet="Message depuis le site" aria-label="[[Formulaire de contact||Contact form]]">
+      <p class="large">[[Tous les champs sont obligatoires.||All fields are required.]]</p>
+      <div class="champ large"><label for="c-suj">[[Sujet||Subject]]</label><select id="c-suj" name="Sujet"><option value="Renseignement sur une formation">[[Renseignement sur une formation||Information about a course]]</option><option value="Demande de tarif">[[Demande de tarif||Price request]]</option><option value="Formation en entreprise">[[Formation en entreprise||Company training]]</option><option value="Accessibilité">[[Accessibilité ou aménagement||Accessibility or adjustments]]</option><option value="Autre demande">[[Autre demande||Other request]]</option></select></div>
+      <div class="champ large"><label for="c-nom">[[Nom||Name]]</label><input id="c-nom" name="Nom" autocomplete="name" required></div>
+      <div class="champ large"><label for="c-mail">Email</label><input id="c-mail" type="email" name="Email" autocomplete="email" required></div>
+      <div class="champ large"><label for="c-msg">Message</label><textarea id="c-msg" name="Message" rows="5" required></textarea></div>
+      <div class="champ large"><div class="ok"><input type="checkbox" id="c-ok" required><label for="c-ok">[[J'accepte que Suplingua utilise ces informations pour me répondre.||I agree that Suplingua may use this information to reply to me.]]</label></div></div>
+      <button class="btn plein">[[Envoyer le message||Send the message]]</button>
+      <div class="retour large" role="status" tabindex="-1"></div>
     </form>
   </div>
 </section>
 <section class="band">
-  <h2>Avant de nous écrire</h2>
+  <h2>[[Avant de nous écrire||Before you write]]</h2>
   <div class="faq">
-    <details open><summary>Je débute complètement. Puis-je m'inscrire ?</summary><p>Oui. Le niveau A1 s'adresse aux personnes qui n'ont jamais étudié la langue.</p></details>
-    <details><summary>Je ne connais pas mon niveau. Comment choisir ?</summary><p>Faites le test rapide de la page <a href="inscription.html">Inscription</a> pour une première idée. Nous confirmons ensuite votre niveau avec vous.</p></details>
-    <details><summary>Quel examen dois-je préparer ?</summary><p>Cela dépend de l'établissement, de l'employeur ou de l'administration qui vous le demande. Indiquez-nous votre projet et vérifiez toujours l'exigence exacte auprès de l'organisme concerné.</p></details>
-    <details><summary>Comment connaître le tarif ?</summary><p>Il dépend de la formation, du format et du volume d'heures. Décrivez votre besoin et nous vous envoyons une proposition.</p></details>
-    <details><summary>Formez-vous des équipes ?</summary><p>Oui. Choisissez le sujet « Formation en entreprise » et précisez le nombre de personnes, la langue et l'objectif.</p></details>
+    <details open><summary>[[Je débute complètement. Puis-je m'inscrire ?||I am a complete beginner. Can I enrol?]]</summary><p>[[Oui. Le niveau A1 s'adresse aux personnes qui n'ont jamais étudié la langue.||Yes. Level A1 is for people who have never studied the language.]]</p></details>
+    <details><summary>[[Je ne connais pas mon niveau. Comment choisir ?||I don't know my level. How do I choose?]]</summary><p>[[Faites le test rapide de la page||Take the short test on the]] <a href="@inscription">[[Inscription||Enrolment page]]</a> [[pour une première idée. Nous confirmons ensuite votre niveau avec vous.||for a first idea. We then confirm your level with you.]]</p></details>
+    <details><summary>[[Quel examen dois-je préparer ?||Which exam should I prepare for?]]</summary><p>[[Cela dépend de l'établissement, de l'employeur ou de l'administration qui vous le demande. Indiquez-nous votre projet et vérifiez toujours l'exigence exacte auprès de l'organisme concerné.||It depends on the school, employer or authority asking for it. Tell us about your project and always check the exact requirement with the organisation concerned.]]</p></details>
+    <details><summary>[[Comment connaître le tarif ?||How do I find out the price?]]</summary><p>[[Il dépend de la formation, du format et du volume d'heures. Décrivez votre besoin et nous vous envoyons une proposition.||It depends on the course, the format and the number of hours. Describe your needs and we will send you a proposal.]]</p></details>
+    <details><summary>[[Formez-vous des équipes ?||Do you train teams?]]</summary><p>[[Oui. Choisissez le sujet « Formation en entreprise » et précisez le nombre de personnes, la langue et l'objectif.||Yes. Choose the subject “Company training” and tell us the number of people, the language and the goal.]]</p></details>
   </div>
 </section>

@@ -1,33 +1,34 @@
 <section class="band or tete">
   <div class="duo haut">
     <div>
-      <h1>Commencez votre formation en français ou en anglais</h1>
-      <p>Estimez votre niveau, puis envoyez votre demande. Nous revenons vers vous avec une proposition adaptée, sans engagement de votre part.</p>
-      <ul class="coches"><li>Un programme construit autour de votre objectif</li><li>Tous les niveaux, de débutant à avancé</li><li>Tarif et planning communiqués avant toute inscription définitive</li></ul>
+      <h1>[[Commencez votre formation en français ou en anglais||Start your French or English course]]</h1>
+      <p>[[Estimez votre niveau, puis envoyez votre demande. Nous revenons vers vous avec une proposition adaptée, sans engagement de votre part.||Estimate your level, then send your request. We will get back to you with a suitable proposal, with no obligation.]]</p>
+      <ul class="coches" role="list"><li>[[Un programme construit autour de votre objectif||A programme built around your goal]]</li><li>[[Tous les niveaux, de débutant à avancé||All levels, from beginner to advanced]]</li><li>[[Tarif et planning communiqués avant toute inscription définitive||Price and schedule confirmed before you commit]]</li></ul>
     </div>
     <div class="carte" id="quiz">
-      <h2>Estimez votre niveau</h2>
+      <h2>[[Estimez votre niveau||Estimate your level]]</h2>
       <div id="quiz-corps"></div>
     </div>
   </div>
 </section>
 <section class="band">
   <div class="cadre">
-  <h2>Votre demande d'inscription</h2>
-  <form id="f-insc" data-sujet="Demande d'inscription">
-    <fieldset><legend>Langue</legend><div class="choix">
-      <label><input type="radio" id="i-fr" name="Langue" value="Français" required><span>Français</span></label>
-      <label><input type="radio" id="i-en" name="Langue" value="Anglais"><span>Anglais</span></label>
-      <label><input type="radio" id="i-2" name="Langue" value="Français et anglais"><span>Les deux</span></label></div></fieldset>
-    <label>Formation<select id="i-form" name="Formation" required><option value="">Choisir</option><option>Langue générale</option><option>Langue professionnelle</option><option>Préparation à un examen</option><option>Cours particuliers</option><option>Formation en entreprise</option><option>Je souhaite être conseillé</option></select></label>
-    <label>Niveau estimé<select id="i-niv" name="Niveau"><option>Je ne sais pas</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
-    <label>Prénom et nom<input id="i-nom" name="Nom" autocomplete="name" required></label>
-    <label>Email<input id="i-mail" type="email" name="Email" autocomplete="email" required></label>
-    <label>Téléphone (facultatif)<input id="i-tel" type="tel" name="Téléphone" autocomplete="tel"></label>
-    <label>Vos disponibilités (facultatif)<input id="i-dispo" name="Disponibilités" placeholder="Par exemple : le soir en semaine"></label>
-    <label class="large">Votre objectif (facultatif)<textarea id="i-obj" name="Objectif" rows="4"></textarea></label>
-    <label class="large ok"><input type="checkbox" id="i-ok" required><span>J'accepte que Suplingua utilise ces informations pour répondre à ma demande.</span></label>
-    <button class="btn plein">Envoyer ma demande</button>
-    <div class="retour large" role="status" hidden></div>
+  <h2 id="t-insc">[[Votre demande d'inscription||Your enrolment request]]</h2>
+  <form id="f-insc" data-sujet="Demande d'inscription" aria-labelledby="t-insc">
+    <p class="large">[[Tous les champs sont obligatoires, sauf ceux marqués « facultatif ».||All fields are required unless marked “optional”.]]</p>
+    <fieldset><legend>[[Langue à apprendre||Language to learn]]</legend><div class="choix">
+      <label><input type="radio" id="i-fr" name="Langue" value="Français" required><span>[[Français||French]]</span></label>
+      <label><input type="radio" id="i-en" name="Langue" value="Anglais" required><span>[[Anglais||English]]</span></label>
+      <label><input type="radio" id="i-2" name="Langue" value="Français et anglais" required><span>[[Les deux||Both]]</span></label></div></fieldset>
+    <div class="champ"><label for="i-form">[[Formation||Course]]</label><select id="i-form" name="Formation" required><option value="">[[Choisir||Choose]]</option><option value="Langue générale">[[Langue générale||General language]]</option><option value="Langue professionnelle">[[Langue professionnelle||Professional language]]</option><option value="Préparation à un examen">[[Préparation à un examen||Exam preparation]]</option><option value="Cours particuliers">[[Cours particuliers||Private lessons]]</option><option value="Formation en entreprise">[[Formation en entreprise||Company training]]</option><option value="Je souhaite être conseillé">[[Je souhaite être conseillé||I would like some advice]]</option></select></div>
+    <div class="champ"><label for="i-niv">[[Niveau estimé||Estimated level]]</label><select id="i-niv" name="Niveau"><option value="Je ne sais pas">[[Je ne sais pas||I don't know]]</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+    <div class="champ"><label for="i-nom">[[Prénom et nom||Full name]]</label><input id="i-nom" name="Nom" autocomplete="name" required></div>
+    <div class="champ"><label for="i-mail">Email</label><input id="i-mail" type="email" name="Email" autocomplete="email" required></div>
+    <div class="champ"><label for="i-tel">[[Téléphone (facultatif)||Phone (optional)]]</label><input id="i-tel" type="tel" name="Téléphone" autocomplete="tel"></div>
+    <div class="champ"><label for="i-dispo">[[Vos disponibilités (facultatif)||Your availability (optional)]]</label><input id="i-dispo" name="Disponibilités" aria-describedby="i-dispo-a"><p class="aide" id="i-dispo-a">[[Par exemple : le soir en semaine||For example: weekday evenings]]</p></div>
+    <div class="champ large"><label for="i-obj">[[Votre objectif (facultatif)||Your goal (optional)]]</label><textarea id="i-obj" name="Objectif" rows="4"></textarea></div>
+    <div class="champ large"><div class="ok"><input type="checkbox" id="i-ok" required><label for="i-ok">[[J'accepte que Suplingua utilise ces informations pour répondre à ma demande.||I agree that Suplingua may use this information to answer my request.]]</label></div></div>
+    <button class="btn plein">[[Envoyer ma demande||Send my request]]</button>
+    <div class="retour large" role="status" tabindex="-1"></div>
   </form></div>
 </section>
