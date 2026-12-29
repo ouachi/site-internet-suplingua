@@ -14,12 +14,12 @@ h1{font-weight:800;letter-spacing:-.025em;line-height:1.05;color:#17457a;text-wr
 .cta{background:#ff834f;border-radius:16px;padding:22px 34px;font-size:40px;font-weight:800}
 .l{display:flex;align-items:center;gap:36px;background:#eaf1f9;border-radius:24px;padding:34px 40px;font-size:44px;font-weight:700;line-height:1.15}
 .l b{font-size:84px;font-weight:800;color:#17457a;width:140px;flex:none;line-height:1}.pile{display:grid;gap:22px}
-.chiffres{display:flex;gap:26px;margin-top:38px;padding-top:30px;border-top:5px solid #ff834f;font-size:25px;font-weight:600;line-height:1.25}.chiffres b{display:block;font-size:54px;font-weight:800;color:#17457a;line-height:1.1;white-space:nowrap}
+.chiffres{display:flex;justify-content:space-between;gap:16px;margin-top:38px;padding-top:30px;border-top:5px solid #ff834f;font-size:23px;font-weight:600;line-height:1.25}.chiffres b{display:block;font-size:50px;font-weight:800;color:#17457a;line-height:1.1;white-space:nowrap}
 .bulle{position:absolute;padding:18px 28px;border-radius:26px;font-size:44px;font-weight:800;line-height:1.1}
 .note{font-size:30px!important}`;
 const bas = t => `<div class="bas">${logo}<span class="cta">${t}</span></div>`;
-// Uniquement des chiffres vrais et justifiables (taux de réussite ou de satisfaction : garder les preuves).
-const CHIFFRES = [['2', 'langues'], ['6', 'niveaux, A1&nbsp;à&nbsp;C2'], ['15 min', 'bilan gratuit']];
+// Taux de 100 % confirmés par le centre le 29/12/2026 : garder les preuves et mettre à jour si les résultats changent.
+const CHIFFRES = [['100 %', 'de réussite<br>aux examens'], ['100 %', 'de satisfaction'], ['15 min', 'bilan gratuit']];
 const V = {
   'photo-de-profil': [1080, 1080, `<div class="v" style="width:1080px;height:1080px;align-items:center;justify-content:center">${signe.replace('<svg', '<svg style="width:560px"')}</div>`],
   // Zone sûre : x 180-1460 (coupe mobile), y 57-663 (coupe ordinateur)
