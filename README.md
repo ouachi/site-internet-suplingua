@@ -38,3 +38,15 @@ Le site existe en français (racine) et en anglais (`en/`). Chaque texte est éc
 Pour ajouter une langue, complétez `LANGUES` et les pages dans `build.py`, chaque `[[...]]` et `TEXTES`. La génération s'arrête si une traduction manque.
 
 Le site vise le niveau AA des WCAG 2.2. À conserver lors des modifications : une étiquette par champ, un contraste suffisant, l'utilisation au clavier et la page `accessibilite.html` à jour.
+
+## Couleurs
+
+| Couleur | Code | Usage |
+| --- | --- | --- |
+| Blanc | `#ffffff` | Fond principal |
+| Violet | `#5a2ca0` | Titres, structure, pied de page |
+| Orange | `#ff7d1f` | Boutons d'action et repères |
+| Violet foncé | `#2b1455` | Textes, y compris sur fond orange |
+| Lilas | `#f1ebfb` | Fonds de section |
+
+N'écrivez pas en blanc sur l'orange : le contraste est insuffisant.

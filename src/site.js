@@ -52,7 +52,7 @@ const PHRASES = [
   {fr: ['Elle', 'parle', 'toujours', 'anglais'], en: [['She', 0], ['always', 2], ['speaks', 1], ['English', 3]]},
   {fr: ['Je', 'vous', 'comprends'], en: [['I', 0], ['understand', 2], ['you', 1]]}
 ];
-const TONS = ['#fff', '#ffe3cc', '#321a2e', '#b32d00'];
+const TONS = ['#d9c8f5', '#f1ebfb', '#ff7d1f', '#5a2ca0'];
 
 // Test de niveau : [phrase, réponses, position de la bonne]
 const TEST = {
