@@ -1,65 +1,44 @@
 <section class="band tete accueil">
   <div class="une">
     <div>
-      <h1>[[Le français et l'anglais dont vous avez besoin||The French and English you need]]</h1>
-      <p>[[Un examen, un emploi, des études, la vie quotidienne : nous partons de votre objectif et de votre niveau pour construire votre formation.||An exam, a job, studies, everyday life: we start from your goal and your level to build your course.]]</p>
-      <p class="acts"><a class="btn plein" href="@inscription">[[Je m'inscris||Enrol now]]</a><a class="btn nuit" href="@contact" data-choix="Formation en entreprise">[[Je forme mon équipe||Train my team]]</a></p>
+      <h1>[[Le français pour votre carte de résident ou votre nationalité||French for your resident card or citizenship]]</h1>
+      <p>[[Vous vivez en France ou vous préparez votre arrivée ? Nous vous aidons à atteindre le niveau de français demandé et à réussir votre test.||Do you live in France or are you preparing to move? We help you reach the level of French you need and pass your test.]]</p>
+      <p class="acts"><a class="btn plein" href="@inscription" data-langue="Français" data-formation="">[[Je m'inscris||Enrol now]]</a><a class="btn trait" href="@demarches">[[Quel niveau me faut-il ?||Which level do I need?]]</a></p>
       <ul class="coches" role="list"><li>[[Tarif et planning annoncés avant tout engagement||Price and schedule confirmed before you commit]]</li></ul>
     </div>
-  <figure id="pont" class="carte" aria-label="[[Une phrase française et sa traduction anglaise, reliées mot à mot||A French sentence and its English translation, linked word by word]]">
-    <p class="phrase" lang="fr" id="ph-fr"></p>
-    <svg id="liens" aria-hidden="true" focusable="false"></svg>
-    <p class="phrase" lang="en" id="ph-en"></p>
-    <figcaption><span id="ph-note"></span><span class="acts"><button type="button" class="btn trait" id="ph-son" hidden>[[Écouter les deux phrases||Listen to both sentences]]</button><button type="button" class="btn trait" id="ph-suiv">[[Autre phrase||Another sentence]]</button></span></figcaption>
-    <p class="vh" role="status" id="ph-dit"></p>
-  </figure>
+    <img class="photo" src="{{images}}cours-francais.webp" width="1100" height="771" alt="">
   </div>
 </section>
-<section class="reperes" aria-label="[[Suplingua en bref||Suplingua at a glance]]"><ul role="list">
-  <li><b>2 [[langues||languages]]</b> [[le français et l'anglais||French and English]]</li>
-  <li><b>6 [[niveaux||levels]]</b> [[de A1, débutant, à C2, maîtrise||from A1, beginner, to C2, proficiency]]</li>
-  <li><b>8 [[formations||courses]]</b> [[générales, professionnelles, examens||general, professional, exams]]</li>
-</ul></section>
+<section class="reperes" aria-labelledby="t-rep"><h2 class="vh" id="t-rep">[[Le niveau de français demandé||The level of French required]]</h2><ul role="list">
+  <li><b>A2</b> <a href="@demarches">[[Carte de séjour pluriannuelle||Multi-year residence permit]]</a></li>
+  <li><b>B1</b> <a href="@demarches">[[Carte de résident||Resident card]]</a></li>
+  <li><b>B2</b> <a href="@demarches">[[Nationalité française||French citizenship]]</a></li>
+</ul><p>[[Niveau minimum, à l'oral et à l'écrit, pour une première carte ou une demande de nationalité.||Minimum level, spoken and written, for a first card or a citizenship application.]] [[Source :||Source:]] <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34501" target="_blank" rel="noopener">Service-Public.gouv.fr<span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a></p></section>
 <section class="band centre">
-  <h2>[[Quelle langue voulez-vous parler ?||Which language do you want to speak?]]</h2>
+  <h2>[[En France ou à l'étranger, commencez maintenant||In France or abroad, start now]]</h2>
   <div class="deux">
-    <div class="carte claire"><h3>[[Français||French]]</h3>
-      <p>[[Pour vivre, étudier ou travailler en français, à l'oral comme à l'écrit.||To live, study or work in French, both spoken and written.]]</p>
-      <ul class="liste" role="list"><li><a href="@offres">[[Français général||General French]]</a></li><li><a href="@offres">[[Français professionnel||Professional French]]</a></li><li><a href="@offres">[[Préparation DELF, DALF et TCF||DELF, DALF and TCF preparation]]</a></li></ul></div>
-    <div class="carte nuit"><h3>[[Anglais||English]]</h3>
-      <p>[[Pour échanger, voyager et évoluer dans un environnement international.||To communicate, travel and progress in an international environment.]]</p>
-      <ul class="liste" role="list"><li><a href="@offres">[[Anglais général||General English]]</a></li><li><a href="@offres">[[Anglais professionnel||Professional English]]</a></li><li><a href="@offres">[[Préparation IELTS, TOEFL et TOEIC||IELTS, TOEFL and TOEIC preparation]]</a></li></ul></div>
+    <div class="carte bord img"><img src="{{images}}en-france.webp" width="900" height="641" alt="" loading="lazy"><h3>[[Vous vivez en France||You live in France]]</h3><p>[[Vous demandez une première carte pluriannuelle, une carte de résident ou la nationalité. Nous partons de votre niveau actuel et de la date de votre dossier.||You are applying for a first multi-year permit, a resident card or citizenship. We start from your current level and your application date.]]</p><a class="btn plein" href="@inscription" data-langue="Français" data-formation="">[[Préparer mon test de français||Prepare my French test]]</a></div>
+    <div class="carte bord img"><img src="{{images}}a-distance.webp" width="900" height="640" alt="" loading="lazy"><h3>[[Vous vivez à l'étranger||You live abroad]]</h3><p>[[Apprenez le français en visioconférence avant votre départ. Vous arrivez en France plus autonome, et mieux préparé pour vos démarches.||Learn French by video call before you leave. You will arrive in France more independent and better prepared for your paperwork.]]</p><a class="btn nuit" href="@inscription" data-langue="Français" data-formation="">[[Commencer à distance||Start online]]</a></div>
   </div>
 </section>
 <section class="band clair centre">
-  <h2>[[Un format qui s'adapte à votre emploi du temps||A format that fits your schedule]]</h2>
-  <div class="trois">
-    <div class="carte"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="16" cy="15" r="8" fill="var(--base)"/><circle cx="33" cy="15" r="8" fill="var(--or)"/><path fill="var(--base)" d="M2 42c0-10 6-16 14-16s14 6 14 16z"/><path fill="var(--or)" d="M33 26c8 0 13 6 13 16H33c0-6-1-11-4-15z"/></svg><h3>[[En groupe||In a group]]</h3><p>[[Vous pratiquez avec des personnes de votre niveau, à un rythme régulier.||You practise with people at your level, at a steady pace.]]</p></div>
-    <div class="carte"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="14" r="10" fill="var(--or)"/><path fill="var(--base)" d="M6 45c0-12 7-18 18-18s18 6 18 18z"/></svg><h3>[[En individuel||One to one]]</h3><p>[[Un contenu sur mesure et des horaires convenus avec votre formateur.||Tailor-made content and times agreed with your trainer.]]</p></div>
-    <div class="carte"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="3" y="6" width="42" height="29" rx="4" fill="var(--base)"/><path fill="var(--or)" d="M19 13v15l13-7.5z"/><path fill="var(--base)" d="M14 39h20v4H14z"/></svg><h3>[[À distance||Online]]</h3><p>[[Vos séances en visioconférence, où que vous soyez.||Your sessions by video call, wherever you are.]]</p></div>
-  </div>
-</section>
-<section class="band centre">
-  <h2>[[Pour vous ou pour votre équipe||For you or for your team]]</h2>
-  <div class="deux">
-    <div class="carte bord"><h3>[[Particuliers||Individuals]]</h3>
-      <ul class="coches" role="list"><li>[[Réussir un examen de langue||Pass a language exam]]</li><li>[[Préparer un entretien ou un nouveau poste||Prepare for an interview or a new job]]</li><li>[[Être à l'aise dans la vie quotidienne et en voyage||Feel at ease in everyday life and when travelling]]</li></ul>
-      <a class="btn plein" href="@inscription">[[Demander une formation||Request a course]]</a></div>
-    <div class="carte bord"><h3>[[Entreprises||Companies]]</h3>
-      <ul class="coches" role="list"><li>[[Une analyse des besoins de votre équipe||An analysis of your team's needs]]</li><li>[[Des contenus liés à vos métiers||Content linked to your business]]</li><li>[[Un bilan de progression||A progress review]]</li></ul>
-      <a class="btn nuit" href="@contact" data-choix="Formation en entreprise">[[Parler de mon équipe||Tell us about your team]]</a></div>
-  </div>
-</section>
-<section class="band clair centre">
-  <h2>[[Un parcours clair, du premier échange au bilan||A clear path, from first contact to final review]]</h2>
+  <h2>[[De votre objectif au jour du test||From your goal to test day]]</h2>
   <ol class="etapes" role="list">
-    <li><h3>[[Vous nous parlez de votre objectif||You tell us your goal]]</h3><p>[[Examen, emploi, voyage, études : c'est lui qui détermine le contenu de la formation.||Exam, job, travel or studies: your goal shapes the content of the course.]]</p></li>
-    <li><h3>[[Nous évaluons votre niveau||We assess your level]]</h3><p>[[Un test et un échange oral situent vos acquis sur l'échelle européenne, de A1 à C2.||A test and a conversation place you on the European scale, from A1 to C2.]]</p></li>
-    <li><h3>[[Vous suivez votre programme||You follow your programme]]</h3><p>[[Les séances alternent prise de parole, écoute, lecture et écriture, à votre rythme.||Sessions combine speaking, listening, reading and writing, at your own pace.]]</p></li>
-    <li><h3>[[Nous mesurons vos progrès||We measure your progress]]</h3><p>[[Un bilan compare votre niveau d'arrivée à celui de départ et propose la suite.||A review compares your final level with your starting level and suggests what comes next.]]</p></li>
+    <li><h3>[[Vous nous dites quel document vous visez||You tell us which document you need]]</h3><p>[[Carte pluriannuelle, carte de résident ou nationalité : le niveau à atteindre en dépend.||Multi-year permit, resident card or citizenship: this sets the level to reach.]]</p></li>
+    <li><h3>[[Nous évaluons votre niveau||We assess your level]]</h3><p>[[Un test et un échange oral montrent le chemin qu'il vous reste à parcourir.||A test and a conversation show how far you still have to go.]]</p></li>
+    <li><h3>[[Vous vous entraînez||You practise]]</h3><p>[[Écouter, parler, lire et écrire, avec des situations réelles : préfecture, travail, santé, logement.||Listening, speaking, reading and writing, using real situations: prefecture, work, health, housing.]]</p></li>
+    <li><h3>[[Vous passez le test||You take the test]]</h3><p>[[Vous vous présentez au TCF ou au TEF dans un centre d'examen, en connaissant déjà les épreuves.||You sit the TCF or TEF in an exam centre, already familiar with the papers.]]</p></li>
   </ol>
 </section>
 <section class="band centre">
+  <h2>[[Un format qui s'adapte à votre emploi du temps||A format that fits your schedule]]</h2>
+  <div class="trois">
+    <div class="carte claire"><img class="ico" src="{{images}}groupe.png" width="56" height="56" alt=""><h3>[[En groupe||In a group]]</h3><p>[[Vous pratiquez avec des personnes de votre niveau, à un rythme régulier.||You practise with people at your level, at a steady pace.]]</p></div>
+    <div class="carte claire"><img class="ico" src="{{images}}individuel.png" width="56" height="56" alt=""><h3>[[En individuel||One to one]]</h3><p>[[Un contenu sur mesure et des horaires convenus avec votre formateur.||Tailor-made content and times agreed with your trainer.]]</p></div>
+    <div class="carte claire"><img class="ico" src="{{images}}distance.png" width="56" height="56" alt=""><h3>[[À distance||Online]]</h3><p>[[Vos séances en visioconférence, où que vous soyez.||Your sessions by video call, wherever you are.]]</p></div>
+  </div>
+</section>
+<section class="band clair centre">
   <h2>[[Six niveaux pour savoir où vous allez||Six levels to show you where you are going]]</h2>
   <p class="intro">[[Nos formations suivent le Cadre européen commun de référence pour les langues (CECRL), reconnu par les écoles, les universités et les employeurs.||Our courses follow the Common European Framework of Reference for Languages (CEFR), recognised by schools, universities and employers.]]</p>
   <ol class="marches" role="list">
@@ -71,4 +50,24 @@
     <li><b>C2</b><p>[[Tout comprendre et nuancer avec précision.||Understand virtually everything and express fine nuances.]]</p></li>
   </ol>
 </section>
-<section class="appel"><div class="or"><h2>[[Quel est votre niveau aujourd'hui ?||What is your level today?]]</h2><p>[[Six questions suffisent pour une première estimation, en français ou en anglais.||Six questions are enough for a first estimate, in French or in English.]]</p><p><a class="btn nuit" href="@inscription">[[Faire le test||Take the test]]</a></p></div></section>
+<section class="band centre">
+  <h2>[[Aussi chez SupLingua||Also at SupLingua]]</h2>
+  <div class="deux">
+    <div class="carte nuit"><h3>[[Anglais||English]]</h3>
+      <p>[[Pour échanger, voyager et évoluer dans un environnement international.||To communicate, travel and progress in an international environment.]]</p>
+      <ul class="liste" role="list"><li><a href="@offres">[[Anglais général||General English]]</a></li><li><a href="@offres">[[Anglais professionnel||Professional English]]</a></li><li><a href="@offres">[[Préparation IELTS, TOEFL et TOEIC||IELTS, TOEFL and TOEIC preparation]]</a></li></ul></div>
+    <div class="carte bord"><h3>[[Entreprises||Companies]]</h3>
+      <ul class="coches" role="list"><li>[[Une analyse des besoins de votre équipe||An analysis of your team's needs]]</li><li>[[Des contenus liés à vos métiers||Content linked to your business]]</li><li>[[Un bilan de progression||A progress review]]</li></ul>
+      <a class="btn nuit" href="@contact" data-choix="Formation en entreprise">[[Parler de mon équipe||Tell us about your team]]</a></div>
+  </div>
+  <div class="une mots"><div><h3>[[Le français et l'anglais, mot à mot||French and English, word by word]]</h3><p>[[Les deux langues ne rangent pas les mots dans le même ordre. Regardez une phrase se transformer.||The two languages do not put words in the same order. Watch a sentence change.]]</p></div>
+  <figure id="pont" class="carte" aria-label="[[Une phrase française et sa traduction anglaise, reliées mot à mot||A French sentence and its English translation, linked word by word]]">
+    <p class="phrase" lang="fr" id="ph-fr"></p>
+    <svg id="liens" aria-hidden="true" focusable="false"></svg>
+    <p class="phrase" lang="en" id="ph-en"></p>
+    <figcaption><span id="ph-note"></span><span class="acts"><button type="button" class="btn trait" id="ph-suiv">[[Autre phrase||Another sentence]]</button></span></figcaption>
+    <p class="vh" role="status" id="ph-dit"></p>
+  </figure>
+  </div>
+</section>
+<section class="appel"><div class="clair une"><img class="photo" src="{{images}}test-niveau.webp" width="700" height="700" alt="" loading="lazy"><div><h2>[[Quel est votre niveau aujourd'hui ?||What is your level today?]]</h2><p>[[Six questions suffisent pour une première estimation, en français ou en anglais.||Six questions are enough for a first estimate, in French or in English.]]</p><p><a class="btn plein" href="@inscription">[[Faire le test||Take the test]]</a></p></div></div></section>

@@ -9,7 +9,7 @@ INSTALLATION
 
 ESSAI
 5. Ajoutez un élève fictif, statut « En cours », dernière activité il y a 8 jours.
-6. Lancez la fonction « verifier ». L'email [ESSAI] arrive chez contact@suplingua.com, pas chez l'élève.
+6. Lancez la fonction « verifier ». L'email [ESSAI] arrive chez support@suplingua.com, pas chez l'élève.
 7. Supprimez les lignes d'essai, passez « essai: true » à « essai: false », puis enregistrez.
    Important : remettez à vide les colonnes remplies par le script pour tout vrai élève présent pendant l'essai.
 

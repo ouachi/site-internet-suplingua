@@ -1,6 +1,6 @@
 # site-internet-suplingua
 
-Site de Suplingua, centre de formation en français et en anglais.
+Site de SupLingua, centre de formation en français et en anglais.
 
 | Dossier | Contenu |
 | --- | --- |
@@ -45,7 +45,7 @@ Le site vise le niveau AA des WCAG 2.2. À conserver lors des modifications : un
 | --- | --- | --- |
 | Blanc | `#ffffff` | Fond principal |
 | Bleu profond | `#17457a` | Titres, structure, pied de page |
-| Orange | `#ff7d1f` | Boutons d'action et repères |
+| Orange | `#ff834f` | Boutons d'action et repères |
 | Bleu nuit | `#0f2747` | Textes, y compris sur fond orange |
 | Bleu très clair | `#eaf1f9` | Fonds de section |
 
@@ -55,3 +55,17 @@ N'écrivez pas en blanc sur l'orange : le contraste est insuffisant.
 ## WhatsApp
 
 Le numéro figure à deux endroits : `WHATSAPP` dans `build.py` (boutons) et dans `src/site.js` (envoi des formulaires).
+
+## Niveaux de français et démarches
+
+Les règles affichées (accueil, `src/demarches.html`, contact, `src/site.js`) ont été vérifiées le 29 décembre 2026 :
+
+- titres de séjour : https://www.service-public.gouv.fr/particuliers/vosdroits/F34501
+- nationalité : https://www.service-public.gouv.fr/particuliers/vosdroits/F11926
+- examen civique : https://formation-civique.interieur.gouv.fr/
+
+Relisez ces fiches régulièrement et changez la date affichée dans `src/demarches.html` après chaque vérification.
+
+## Images
+
+Le logo est `src/logo.svg`, les photos et pictogrammes sont dans `src/images/`.

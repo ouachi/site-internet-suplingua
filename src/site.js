@@ -1,7 +1,7 @@
 'use strict';
 {
 // ---- Réglages -------------------------------------------------------------
-const EMAIL = 'contact@suplingua.com';
+const EMAIL = 'support@suplingua.com';
 const WHATSAPP = '33768535446';   // indicatif et numéro, sans + ni espace
 // Adresse d'un service de formulaires (Formspree, script de votre hébergeur…).
 // Vide : le site prépare un email dans la messagerie du visiteur.
@@ -18,6 +18,7 @@ const TEXTES = {
     langues: {Français: 'Français', Anglais: 'Anglais'}, en: {Français: 'français', Anglais: 'anglais'},
     debut: 'Six questions de difficulté croissante. Quelle langue voulez-vous tester ?', question: i => `Question ${i} sur 6`, trou: 'mot manquant',
     resultat: l => `Votre niveau estimé en ${l}`, score: n => `${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} sur 6. Cette estimation est indicative : nous la confirmerons avec vous.`,
+    papiers: 'Niveaux demandés : A2 pour une carte de séjour pluriannuelle, B1 pour une carte de résident, B2 pour la nationalité.',
     suite: 'Continuer avec ce niveau', refaire: 'Refaire le test',
     copie: 'Copié', echec: 'Copie impossible, sélectionnez le texte',
     vide: 'Remplissez ce champ.', choix: 'Choisissez une réponse.', case: 'Cochez cette case pour continuer.', email: 'Saisissez une adresse email complète, par exemple nom@exemple.fr.', motif: 'Utilisez uniquement des lettres, des chiffres et des tirets.', erreur: 'Erreur : ',
@@ -31,6 +32,7 @@ const TEXTES = {
     langues: {Français: 'French', Anglais: 'English'}, en: {Français: 'French', Anglais: 'English'},
     debut: 'Six questions of increasing difficulty. Which language would you like to test?', question: i => `Question ${i} of 6`, trou: 'missing word',
     resultat: l => `Your estimated level in ${l}`, score: n => `${n} correct answer${n === 1 ? '' : 's'} out of 6. This is only an estimate: we will confirm it with you.`,
+    papiers: 'Levels required: A2 for a multi-year residence permit, B1 for a resident card, B2 for citizenship.',
     suite: 'Continue with this level', refaire: 'Take the test again',
     copie: 'Copied', echec: 'Could not copy, please select the text',
     vide: 'Please fill in this field.', choix: 'Please choose an answer.', case: 'Please tick this box to continue.', email: 'Please enter a complete email address, for example name@example.com.', motif: 'Use only letters, numbers and hyphens.', erreur: 'Error: ',
@@ -108,15 +110,6 @@ const demarre = () => {
       const [a, b] = texte(PHRASES[n]);
       $('#ph-dit').innerHTML = `<span lang="fr">${a}.</span> <span lang="en">${b}.</span> ${T.notes[n]}`;
     };
-    if ('speechSynthesis' in window) {
-      $('#ph-son').hidden = false;
-      $('#ph-son').onclick = () => {
-        speechSynthesis.cancel();
-        texte(PHRASES[n]).forEach((t, i) => {
-          const u = new SpeechSynthesisUtterance(t); u.lang = ['fr-FR', 'en-GB'][i]; u.rate = .9; speechSynthesis.speak(u);
-        });
-      };
-    }
   }
 
   // ---- Filtre des offres --------------------------------------------------
@@ -130,7 +123,7 @@ const demarre = () => {
   if ($('#f-cont')) { const o = reprend(); if (o?.sujet) $('#c-suj').value = o.sujet; }
   if ($('#f-insc')) {
     const o = reprend();
-    if (o?.formation) { $$('[name=Langue]').forEach(r => r.checked = r.value === o.langue); $('#i-form').value = o.formation; }
+    if (o?.langue !== undefined) { $$('[name=Langue]').forEach(r => r.checked = r.value === o.langue); $('#i-form').value = o.formation; }
   }
 
   // ---- Test de niveau -----------------------------------------------------
@@ -150,7 +143,7 @@ const demarre = () => {
     };
     const fin = () => {
       const nv = NIVEAUX[ok];
-      c.innerHTML = `<div class="q" tabindex="-1">${T.resultat(T.en[lg])}<span class="res">${nv}</span></div><p>${T.score(ok)}</p><div class="acts"><button type="button" class="btn plein" id="q-suite">${T.suite}</button><button type="button" class="btn trait" id="q-re">${T.refaire}</button></div>`;
+      c.innerHTML = `<div class="q" tabindex="-1">${T.resultat(T.en[lg])}<span class="res">${nv}</span></div><p>${T.score(ok)}</p>${lg === 'Français' ? `<p>${T.papiers}</p>` : ''}<div class="acts"><button type="button" class="btn plein" id="q-suite">${T.suite}</button><button type="button" class="btn trait" id="q-re">${T.refaire}</button></div>`;
       c.querySelector('.q').focus({preventScroll: true});
       $('#q-re').onclick = () => { debut(); c.querySelector('.deb').focus({preventScroll: true}); };
       $('#q-suite').onclick = () => {

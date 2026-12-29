@@ -1,6 +1,6 @@
 SITE SUPLINGUA
 Mise en ligne : envoyez le CONTENU du dossier site/ à la racine de votre hébergement (souvent www/ ou public_html/).
-Formulaires : par défaut, ils ouvrent la messagerie du visiteur avec un email prêt pour contact@suplingua.com.
+Formulaires : par défaut, ils ouvrent la messagerie du visiteur avec un email prêt pour support@suplingua.com.
   Pour un envoi direct, indiquez l'adresse d'un service de formulaires dans ENVOI, au début de src/site.js et de site/site.js.
 Modifier : textes dans src/, offres dans build.py, puis lancez : python3 build.py
 

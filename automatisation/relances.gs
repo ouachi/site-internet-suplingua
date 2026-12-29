@@ -1,12 +1,12 @@
 /**
- * Suplingua : emails de fin de formation et relances.
+ * SupLingua : emails de fin de formation et relances.
  * À coller dans Google Sheets > Extensions > Apps Script, puis lancer « installer » une seule fois.
  * Mode d'emploi : MODE-EMPLOI.txt
  */
 const REGLAGES = {
   essai: true,                 // true : tous les emails vont à « centre ». Mettre false pour écrire aux élèves.
-  centre: 'contact@suplingua.com',
-  nom: 'Suplingua',
+  centre: 'support@suplingua.com',
+  nom: 'SupLingua',
   joursEntreRelances: 7,       // 1re relance après 7 jours sans activité, puis une par semaine
   maxRelances: 3,
   lienEnquete: '',             // lien de votre questionnaire de satisfaction (Google Forms, par exemple)

@@ -12,17 +12,19 @@ SITE = 'https://suplingua.com/'
 WHATSAPP = '+33 7 68 53 54 46'  # à changer aussi au début de src/site.js
 LANGUES = [('fr', 'Français', ''), ('en', 'English', 'en/')]  # code, nom affiché, dossier
 P = {  # page: (fichiers, titre, description)
- 'accueil': ('index.html||index.html', 'Suplingua | Formation en français et en anglais||Suplingua | French and English courses', "Centre de formation en langues : cours de français et d'anglais, du niveau débutant à la maîtrise.||Language training centre: French and English courses, from beginner to proficiency."),
- 'offres': ('offres.html||courses.html', 'Nos offres | Suplingua||Our courses | Suplingua', "Français et anglais : langue générale, professionnelle, préparation aux examens, cours particuliers et entreprises.||French and English: general and professional language, exam preparation, private lessons and company training."),
- 'inscription': ('inscription.html||enrol.html', 'Inscription | Suplingua||Enrol | Suplingua', "Estimez votre niveau en six questions et envoyez votre demande d'inscription.||Estimate your level in six questions and send your enrolment request."),
- 'contact': ('contact.html||contact.html', 'Contact | Suplingua||Contact | Suplingua', "Contactez Suplingua pour toute question sur nos formations en français et en anglais.||Contact Suplingua with any question about our French and English courses."),
- 'accessibilite': ('accessibilite.html||accessibility.html', 'Accessibilité | Suplingua||Accessibility | Suplingua', "L'accessibilité du site Suplingua et les moyens de demander de l'aide.||The accessibility of the Suplingua website and how to ask for help."),
- 'paiement': ('paiement.html||payment.html', 'Paiement | Suplingua||Payment | Suplingua', "Réglez votre formation Suplingua en ligne, sur la page sécurisée de Stripe.||Pay for your Suplingua course online, on Stripe's secure page."),
- 'merci': ('merci.html||thank-you.html', 'Merci | Suplingua||Thank you | Suplingua', "Suite de votre paiement.||After your payment."),
+ 'accueil': ('index.html||index.html', 'SupLingua | Français pour la carte de résident et la nationalité||SupLingua | French for residence and citizenship', "Cours de français pour obtenir le niveau demandé pour une carte de séjour, une carte de résident ou la nationalité, en France ou à distance.||French courses to reach the level required for a residence permit, resident card or citizenship, in France or online."),
+ 'demarches': ('francais-carte-resident-nationalite.html||french-resident-card-citizenship.html', 'Niveau de français : carte de résident et nationalité | SupLingua||Level of French for a resident card or citizenship | SupLingua', "A2, B1 ou B2 : le niveau de français demandé pour la carte de séjour pluriannuelle, la carte de résident et la nationalité, et comment le prouver.||A2, B1 or B2: the level of French required for a multi-year permit, a resident card and citizenship, and how to prove it."),
+ 'offres': ('offres.html||courses.html', 'Nos offres | SupLingua||Our courses | SupLingua', "Français et anglais : langue générale, professionnelle, préparation aux examens, cours particuliers et entreprises.||French and English: general and professional language, exam preparation, private lessons and company training."),
+ 'inscription': ('inscription.html||enrol.html', 'Inscription | SupLingua||Enrol | SupLingua', "Estimez votre niveau en six questions et envoyez votre demande d'inscription.||Estimate your level in six questions and send your enrolment request."),
+ 'contact': ('contact.html||contact.html', 'Contact | SupLingua||Contact | SupLingua', "Contactez SupLingua pour toute question sur nos formations en français et en anglais.||Contact SupLingua with any question about our French and English courses."),
+ 'accessibilite': ('accessibilite.html||accessibility.html', 'Accessibilité | SupLingua||Accessibility | SupLingua', "L'accessibilité du site SupLingua et les moyens de demander de l'aide.||The accessibility of the SupLingua website and how to ask for help."),
+ 'paiement': ('paiement.html||payment.html', 'Paiement | SupLingua||Payment | SupLingua', "Réglez votre formation SupLingua en ligne, sur la page sécurisée de Stripe.||Pay for your SupLingua course online, on Stripe's secure page."),
+ 'merci': ('merci.html||thank-you.html', 'Merci | SupLingua||Thank you | SupLingua', "Suite de votre paiement.||After your payment."),
 }
 PRIVE = ('paiement', 'merci')  # pages non proposées aux moteurs de recherche
 F, E, EX = 'Français', 'Anglais', 'Préparation à un examen'
 OFF = [ # filtre, titre, langue, formation, niveaux, pour qui, contenu
+ ('fr','Séjour et nationalité||Residence and citizenship',F,'','A1 à B2||A1 to B2','Vous préparez une carte de séjour, une carte de résident ou la nationalité.||You are applying for a residence permit, a resident card or citizenship.',['Entraînement aux épreuves du TCF ou du TEF||Practice for the TCF or TEF papers','Français des démarches et du quotidien||French for paperwork and everyday life','Point régulier sur le niveau visé||Regular review against your target level']),
  ('fr','Français général||General French',F,'Langue générale','A1 à C2||A1 to C2','Vous vivez, étudiez ou souhaitez vous installer dans un pays francophone.||You live, study or plan to settle in a French-speaking country.',['Conversation et compréhension||Conversation and comprehension','Grammaire et vocabulaire en contexte||Grammar and vocabulary in context','Écrits du quotidien||Everyday writing']),
  ('fr','Français professionnel||Professional French',F,'Langue professionnelle','A2 à C1||A2 to C1','Vous travaillez ou cherchez un emploi en français.||You work or are looking for a job in French.',['Emails, comptes rendus, présentations||Emails, reports, presentations','Réunions et téléphone||Meetings and phone calls','CV et entretien||CV and interview']),
  ('fr','DELF, DALF et TCF||DELF, DALF and TCF',F,EX,'A1 à C2||A1 to C2','Vous devez prouver votre niveau de français pour un dossier ou un diplôme.||You need to prove your level of French for an application or a diploma.',['Format et consignes des épreuves||Exam format and instructions','Entraînements chronométrés||Timed practice','Oral blanc commenté||Mock oral with feedback']),
@@ -58,9 +60,10 @@ def liens(x, i, apercu):
         return f'href="{"" if i == j or not LANGUES[i][2] else "../"}{"" if i == j else LANGUES[j][2]}{fichier(m[1], j)}"'
     return re.sub(r'href="@(\w+)(?:~(\w+))?"', un, x)
 
-couleur = lambda n: re.search(rf'--{n}:(#\w+)', (S/'style.css').read_text())[1]  # palette : première ligne de style.css
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="var(--or)" d="M2 3h15c0 17 21 17 21 34H23C23 20 2 20 2 3z"/><path fill="var(--base)" d="M23 3h15c0 17-21 17-21 34H2C2 20 23 20 23 3z"/></svg>'
-NAV = [('accueil','Accueil||Home'),('offres','Nos offres||Courses'),('contact','Contact||Contact')]
+LOGO = (S/'logo.svg').read_text()  # logo officiel vectorisé
+SIGNE = LOGO.replace('0 0 401 118.5', '-20 0 120 120')  # guillemets seuls, pour l'onglet du navigateur
+SIGNE = SIGNE[:SIGNE.index('<path fill="#4d4d4d"')] + '</svg>'
+NAV = [('accueil','Accueil||Home'),('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('contact','Contact||Contact')]
 BULLE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.200-1.300A10 10 0 1 0 12 2zM7 9h10v2H7zm0 4h7v2H7z"/></svg>'
 def whatsapp(classe, texte):
     msg = 'Bonjour, je souhaite des informations sur vos formations.||Hello, I would like some information about your courses.'
@@ -71,12 +74,12 @@ def corps(k, i, apercu=False):
     langues = ''.join(f'<li><a href="@{k}~{c}" lang="{c}" hreflang="{c}"{" aria-current=true" if j == i else ""}>{n}</a></li>' for j,(c,n,_) in enumerate(LANGUES))
     nav = ''.join(f'<li><a href="@{p}"{ici(p)}>{t(x)}</a></li>' for p,x in NAV)
     h = f'''<a class="saut" href="#contenu">[[Aller au contenu||Skip to content]]</a><header><div class="barre"><a href="@accessibilite"{ici('accessibilite')}>[[Accessibilité||Accessibility]]</a><nav aria-label="[[Choix de la langue||Choose a language]]"><ul role="list">{langues}</ul></nav></div>
-<div class="tetiere"><a class="logo" href="@accueil">{LOGO}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><nav aria-label="[[Navigation principale||Main navigation]]"><ul role="list">{nav}<li><a class="btn plein" href="@inscription"{ici('inscription')}>[[Inscription||Enrol]]</a></li></ul></nav></div></header>'''
+<div class="tetiere"><a class="logo" href="@accueil">{LOGO}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><nav aria-label="[[Navigation principale||Main navigation]]"><ul role="list">{nav}<li><a class="btn plein" href="@inscription"{ici('inscription')}>[[Inscription||Enrol]]</a></li></ul></nav></div></header>'''
     colonne = lambda titre, pages: f'<nav aria-label="{t(titre)}"><h2>{t(titre)}</h2><ul role="list">' + ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in pages) + '</ul></nav>'
-    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO.replace("var(--base)","#fff")}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><p>[[Centre de formation en français et en anglais||French and English training centre]]</p></div>
-{colonne('Se former||Learn', [('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
-<div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:contact@suplingua.com">contact@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
-    return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k].replace('{{whatsapp}}', whatsapp('btn plein', f'[[Écrire sur WhatsApp||Message us on WhatsApp]]')).replace('{{numero}}', WHATSAPP.replace(' ', chr(160)))}</main>{f}', i), i, apercu)
+    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO.replace("#4d4d4d","#fff")}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français pour vos démarches, et cours d'anglais||French courses for your paperwork, and English courses]]</p></div>
+{colonne('Se former||Learn', [('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
+<div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
+    return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k].replace('{{whatsapp}}', whatsapp('btn plein', f'[[Écrire sur WhatsApp||Message us on WhatsApp]]')).replace('{{images}}', ('../' if LANGUES[i][2] and not apercu else '') + 'images/').replace('{{numero}}', WHATSAPP.replace(' ', chr(160)))}</main>{f}', i), i, apercu)
 def doc(lang, titre, meta, inner, base='', extra=''):
     return f'''<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><title>{titre}</title>
@@ -99,12 +102,13 @@ for i,(c,_,dos) in enumerate(LANGUES):
         (O/dos/fichier(k,i)).write_text(doc(c, ti, m, corps(k,i), '../' if dos else ''))
 (O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in carte)+'</urlset>')
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-(O/'logo.svg').write_text(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('var(--or)', couleur('or')).replace('var(--base)', couleur('base')))
+(O/'logo.svg').write_text(SIGNE.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
 # Aperçu : toutes les pages dans un seul document, montées une par une par site.js
 mod = ''.join(f'<template data-page="{ancre(k,i)}" data-lang="{l[0]}" data-titre="{P[k][1].split("||")[i]}">{corps(k,i,True)}</template>' for i,l in enumerate(LANGUES) for k in P)
-m = '<meta name="claude:search" content="Site web bilingue de Suplingua, centre de formation en français et en anglais : accueil, offres, inscription avec test de niveau, contact, paiement et accessibilité. On change de langue en haut de page. Design blanc, bleu et orange. Bilingual school website, landing page.">'
+m = '<meta name="claude:search" content="Site web bilingue de SupLingua, centre de formation en français et en anglais : accueil, offres, inscription avec test de niveau, contact, paiement et accessibilité. On change de langue en haut de page. Design blanc, bleu et orange. Bilingual school website, landing page.">'
 (A/'index.html').write_text(doc('fr', 'Site Suplingua', m, '<div id="app"></div>'+mod))
 for f in ('style.css','site.js'):
     for d in (O, A): shutil.copy(S/f, d/f)
 shutil.copy(O/'logo.svg', A/'logo.svg')
-for d in (O, A): shutil.copytree(S/'fonts', d/'fonts', dirs_exist_ok=True)
+for d in (O, A):
+    for f in ('fonts','images'): shutil.copytree(S/f, d/f, dirs_exist_ok=True)
