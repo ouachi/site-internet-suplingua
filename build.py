@@ -109,6 +109,7 @@ m = '<meta name="claude:search" content="Site web bilingue de SupLingua, centre 
 (A/'index.html').write_text(doc('fr', 'Site Suplingua', m, '<div id="app"></div>'+mod))
 for f in ('style.css','site.js'):
     for d in (O, A): shutil.copy(S/f, d/f)
+shutil.copy(S/'envoi.php', O/'envoi.php')
 shutil.copy(O/'logo.svg', A/'logo.svg')
 for d in (O, A):
     for f in ('fonts','images'): shutil.copytree(S/f, d/f, dirs_exist_ok=True)

@@ -1,7 +1,9 @@
 SITE SUPLINGUA
 Mise en ligne : envoyez le CONTENU du dossier site/ à la racine de votre hébergement (souvent www/ ou public_html/).
-Formulaires : par défaut, ils ouvrent la messagerie du visiteur avec un email prêt pour support@suplingua.com.
-  Pour un envoi direct, indiquez l'adresse d'un service de formulaires dans ENVOI, au début de src/site.js et de site/site.js.
+Formulaires : ils partent directement à support@suplingua.com grâce à envoi.php. Aucune messagerie ne s'ouvre.
+  Il faut un hébergement avec PHP 8.1 ou plus récent, et l'adresse support@suplingua.com doit exister.
+  Après la mise en ligne, faites un essai et regardez aussi dans les indésirables.
+  Ouvert depuis votre ordinateur, le site ne peut pas envoyer : l'essai se fait en ligne.
 Modifier : textes dans src/, offres dans build.py, puis lancez : python3 build.py
 
 PAIEMENT STRIPE
