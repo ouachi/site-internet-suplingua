@@ -126,9 +126,11 @@ const demarre = () => {
     $('#filtre-dit').textContent = T.filtre($$('.offres article:not([hidden])').length);
   });
   $$('[data-formation]').forEach(a => a.addEventListener('click', () => garde({langue: a.dataset.langue, formation: a.dataset.formation})));
+  $$('[data-choix]').forEach(a => a.addEventListener('click', () => garde({sujet: a.dataset.choix})));
+  if ($('#f-cont')) { const o = reprend(); if (o?.sujet) $('#c-suj').value = o.sujet; }
   if ($('#f-insc')) {
     const o = reprend();
-    if (o) { $$('[name=Langue]').forEach(r => r.checked = r.value === o.langue); $('#i-form').value = o.formation; }
+    if (o?.formation) { $$('[name=Langue]').forEach(r => r.checked = r.value === o.langue); $('#i-form').value = o.formation; }
   }
 
   // ---- Test de niveau -----------------------------------------------------
