@@ -2,7 +2,7 @@
 :root{color-scheme:light;--or:#ff7d1f;--base:#17457a;--nuit:#0f2747;--clair:#eaf1f9;--brique:#b32d00;--gut:max(5vw,16px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:16px}
+html{scroll-padding:16px 0 84px}
 body{margin:0;background:#fff;color:var(--nuit);font:400 17px/1.55 Schibsted,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,fieldset{margin:0;padding:0}
 h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
@@ -94,3 +94,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 @media(forced-colors:active){.choix [aria-pressed=true],.choix input:checked+span{outline:4px solid Highlight;outline-offset:-6px}.btn{border-color:currentColor}.jauge,.marches li,.phrase span{border:1px solid}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .hero .coches{margin-top:18px}.liste a:focus-visible{outline-offset:-3px}
+.btn svg,.wa svg{width:22px;height:22px;flex:none;margin-right:8px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:5;display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:2px solid #fff;border-radius:26px;background:var(--base);color:#fff;font-weight:700;font-size:16px;text-decoration:none}.wa:hover{background:var(--nuit)}.wa:focus-visible{outline-color:var(--or)}
+footer{padding-bottom:92px}
+main:has(form)+footer{padding-bottom:40px}main:has(form)+footer .wa{position:static}

@@ -51,3 +51,7 @@ Le site vise le niveau AA des WCAG 2.2. À conserver lors des modifications : un
 
 La palette se règle sur la ligne `:root` de `src/style.css` : tout le site et le logo suivent.
 N'écrivez pas en blanc sur l'orange : le contraste est insuffisant.
+
+## WhatsApp
+
+Le numéro figure à deux endroits : `WHATSAPP` dans `build.py` (boutons) et dans `src/site.js` (envoi des formulaires).

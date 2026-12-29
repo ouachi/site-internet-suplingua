@@ -2,6 +2,7 @@
 {
 // ---- Réglages -------------------------------------------------------------
 const EMAIL = 'contact@suplingua.com';
+const WHATSAPP = '33768535446';   // indicatif et numéro, sans + ni espace
 // Adresse d'un service de formulaires (Formspree, script de votre hébergeur…).
 // Vide : le site prépare un email dans la messagerie du visiteur.
 const ENVOI = '';
@@ -21,7 +22,7 @@ const TEXTES = {
     copie: 'Copié', echec: 'Copie impossible, sélectionnez le texte',
     vide: 'Remplissez ce champ.', choix: 'Choisissez une réponse.', case: 'Cochez cette case pour continuer.', email: 'Saisissez une adresse email complète, par exemple nom@exemple.fr.', motif: 'Utilisez uniquement des lettres, des chiffres et des tirets.', erreur: 'Erreur : ',
     envoi: 'Envoi en cours…', merci: 'Merci, votre demande est bien envoyée. Nous vous répondrons par email.', rate: `L'envoi n'a pas abouti. Réessayez ou écrivez à ${EMAIL}.`,
-    pret: "Votre message est prêt, il reste à l'envoyer.", consigne: `Validez l'envoi dans votre messagerie. Si elle ne s'est pas ouverte, copiez ce texte et adressez-le à ${EMAIL}.`, copier: 'Copier le message',
+    pret: "Votre message est prêt, il reste à l'envoyer.", consigne: `Validez l'envoi dans votre messagerie. Si elle ne s'est pas ouverte, envoyez-le par WhatsApp ou copiez ce texte et adressez-le à ${EMAIL}.`, copier: 'Copier le message', wa: 'Envoyer par WhatsApp', fen: '(nouvelle fenêtre)',
     test: 'Mode test Stripe : aucun paiement réel ne sera effectué.', ferme: `Le paiement en ligne n'est pas encore ouvert. Écrivez-nous à ${EMAIL} pour régler votre formation.`
   },
   en: {
@@ -34,7 +35,7 @@ const TEXTES = {
     copie: 'Copied', echec: 'Could not copy, please select the text',
     vide: 'Please fill in this field.', choix: 'Please choose an answer.', case: 'Please tick this box to continue.', email: 'Please enter a complete email address, for example name@example.com.', motif: 'Use only letters, numbers and hyphens.', erreur: 'Error: ',
     envoi: 'Sending…', merci: 'Thank you, your request has been sent. We will reply by email.', rate: `Your message could not be sent. Try again or write to ${EMAIL}.`,
-    pret: 'Your message is ready, you just need to send it.', consigne: `Confirm sending in your email app. If it did not open, copy this text and send it to ${EMAIL}.`, copier: 'Copy the message',
+    pret: 'Your message is ready, you just need to send it.', consigne: `Confirm sending in your email app. If it did not open, send it by WhatsApp, or copy this text and send it to ${EMAIL}.`, copier: 'Copy the message', wa: 'Send by WhatsApp', fen: '(new window)',
     test: 'Stripe test mode: no real payment will be made.', ferme: `Online payment is not open yet. Write to us at ${EMAIL} to pay for your course.`
   }
 };
@@ -227,7 +228,7 @@ const demarre = () => {
       out.focus();
       return;
     }
-    out.innerHTML = `<b>${T.pret}</b><p>${T.consigne}</p><pre lang="fr"></pre><button type="button" class="btn nuit">${T.copier}</button>`;
+    out.innerHTML = `<b>${T.pret}</b><p>${T.consigne}</p><pre lang="fr"></pre><div class="acts"><a class="btn nuit" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`${f.dataset.sujet}\n${texte}`)}">${T.wa}<span class="vh"> ${T.fen}</span></a><button type="button" class="btn trait">${T.copier}</button></div>`;
     out.querySelector('pre').textContent = texte;
     out.querySelector('button').onclick = ev => copie(ev.target, texte);
     out.focus();

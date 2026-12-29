@@ -4,10 +4,12 @@ Chaque texte existe dans toutes les langues au même endroit : [[français||engl
 Ajouter une langue : l'ajouter à LANGUES, puis compléter chaque [[...]] avec un || de plus.
 """
 import re, shutil, pathlib
+from urllib.parse import quote
 from html import escape
 R = pathlib.Path(__file__).parent; S = R/'src'; O = R/'site'; A = R/'apercu'
 for d in (O, A): d.mkdir(exist_ok=True)
 SITE = 'https://suplingua.com/'
+WHATSAPP = '+33 7 68 53 54 46'  # à changer aussi au début de src/site.js
 LANGUES = [('fr', 'Français', ''), ('en', 'English', 'en/')]  # code, nom affiché, dossier
 P = {  # page: (fichiers, titre, description)
  'accueil': ('index.html||index.html', 'Suplingua | Formation en français et en anglais||Suplingua | French and English courses', "Centre de formation en langues : cours de français et d'anglais, du niveau débutant à la maîtrise.||Language training centre: French and English courses, from beginner to proficiency."),
@@ -59,6 +61,11 @@ def liens(x, i, apercu):
 couleur = lambda n: re.search(rf'--{n}:(#\w+)', (S/'style.css').read_text())[1]  # palette : première ligne de style.css
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="var(--or)" d="M2 3h15c0 17 21 17 21 34H23C23 20 2 20 2 3z"/><path fill="var(--base)" d="M23 3h15c0 17-21 17-21 34H2C2 20 23 20 23 3z"/></svg>'
 NAV = [('accueil','Accueil||Home'),('offres','Nos offres||Courses'),('contact','Contact||Contact')]
+BULLE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.200-1.300A10 10 0 1 0 12 2zM7 9h10v2H7zm0 4h7v2H7z"/></svg>'
+def whatsapp(classe, texte):
+    msg = 'Bonjour, je souhaite des informations sur vos formations.||Hello, I would like some information about your courses.'
+    adr = '||'.join(f"https://wa.me/{re.sub(r'[^0-9]', '', WHATSAPP)}?text={quote(m)}" for m in msg.split('||'))
+    return f'<a class="{classe}" href="[[{adr}]]" target="_blank" rel="noopener">{BULLE}<span>{texte}</span><span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a>'
 def corps(k, i, apercu=False):
     ici = lambda c: ' aria-current="page"' if c == k else ''
     langues = ''.join(f'<li><a href="@{k}~{c}" lang="{c}" hreflang="{c}"{" aria-current=true" if j == i else ""}>{n}</a></li>' for j,(c,n,_) in enumerate(LANGUES))
@@ -66,8 +73,8 @@ def corps(k, i, apercu=False):
     h = f'''<a class="saut" href="#contenu">[[Aller au contenu||Skip to content]]</a><header><div class="barre"><a href="@accessibilite"{ici('accessibilite')}>[[Accessibilité||Accessibility]]</a><nav aria-label="[[Choix de la langue||Choose a language]]"><ul role="list">{langues}</ul></nav></div>
 <div class="tetiere"><a class="logo" href="@accueil">{LOGO}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><nav aria-label="[[Navigation principale||Main navigation]]"><ul role="list">{nav}<li><a class="btn plein" href="@inscription"{ici('inscription')}>[[Inscription||Enrol]]</a></li></ul></nav></div></header>'''
     pied = ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in [('offres','Nos offres||Courses'),('inscription','Inscription||Enrol'),('contact','Contact||Contact'),('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])
-    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO.replace("var(--base)","#fff")}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><p>[[Centre de formation en français et en anglais||French and English training centre]]</p></div><nav aria-label="[[Pied de page||Footer]]"><ul role="list">{pied}</ul></nav><p><a href="mailto:contact@suplingua.com">contact@suplingua.com</a></p></footer>'''
-    return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k]}</main>{f}', i), i, apercu)
+    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO.replace("var(--base)","#fff")}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><p>[[Centre de formation en français et en anglais||French and English training centre]]</p></div><nav aria-label="[[Pied de page||Footer]]"><ul role="list">{pied}</ul></nav><p><a href="mailto:contact@suplingua.com">contact@suplingua.com</a></p>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
+    return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k].replace('{{whatsapp}}', whatsapp('btn plein', f'[[Écrire sur WhatsApp||Message us on WhatsApp]]')).replace('{{numero}}', WHATSAPP.replace(' ', chr(160)))}</main>{f}', i), i, apercu)
 def doc(lang, titre, meta, inner, base='', extra=''):
     return f'''<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><title>{titre}</title>
