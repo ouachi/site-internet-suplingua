@@ -14,3 +14,4 @@ automatisation/relances.txt
 *.key
 node_modules/
 __pycache__/
+reseaux/pro/
