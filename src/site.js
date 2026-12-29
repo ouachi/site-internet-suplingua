@@ -22,7 +22,7 @@ const TEXTES = {
     suite: 'Continuer avec ce niveau', refaire: 'Refaire le test',
     copie: 'Copié', echec: 'Copie impossible, sélectionnez le texte',
     vide: 'Remplissez ce champ.', choix: 'Choisissez une réponse.', case: 'Cochez cette case pour continuer.', email: 'Saisissez une adresse email complète, par exemple nom@exemple.fr.', motif: 'Utilisez uniquement des lettres, des chiffres et des tirets.', erreur: 'Erreur : ',
-    envoi: 'Envoi en cours…', merci: 'Merci, votre demande est bien envoyée. Nous vous répondrons par email.', rate: "L'envoi n'a pas abouti.", secours: `Votre message n'est pas perdu. Réessayez, envoyez-le par WhatsApp, ou copiez-le et écrivez à ${EMAIL}.`,
+    envoi: 'Envoi en cours…', merci: 'Merci, votre demande est bien envoyée. Nous allons vous recontacter.', rate: "L'envoi n'a pas abouti.", secours: `Votre message n'est pas perdu. Réessayez, envoyez-le par WhatsApp, ou copiez-le et écrivez à ${EMAIL}.`,
     copier: 'Copier le message', wa: 'Envoyer par WhatsApp', fen: '(nouvelle fenêtre)',
     test: 'Mode test Stripe : aucun paiement réel ne sera effectué.', ferme: `Le paiement en ligne n'est pas encore ouvert. Écrivez-nous à ${EMAIL} pour régler votre formation.`
   },
@@ -36,7 +36,7 @@ const TEXTES = {
     suite: 'Continue with this level', refaire: 'Take the test again',
     copie: 'Copied', echec: 'Could not copy, please select the text',
     vide: 'Please fill in this field.', choix: 'Please choose an answer.', case: 'Please tick this box to continue.', email: 'Please enter a complete email address, for example name@example.com.', motif: 'Use only letters, numbers and hyphens.', erreur: 'Error: ',
-    envoi: 'Sending…', merci: 'Thank you, your request has been sent. We will reply by email.', rate: 'Your message could not be sent.', secours: `Your message is not lost. Try again, send it by WhatsApp, or copy it and write to ${EMAIL}.`,
+    envoi: 'Sending…', merci: 'Thank you, your request has been sent. We will contact you soon.', rate: 'Your message could not be sent.', secours: `Your message is not lost. Try again, send it by WhatsApp, or copy it and write to ${EMAIL}.`,
     copier: 'Copy the message', wa: 'Send by WhatsApp', fen: '(new window)',
     test: 'Stripe test mode: no real payment will be made.', ferme: `Online payment is not open yet. Write to us at ${EMAIL} to pay for your course.`
   }
@@ -78,6 +78,7 @@ const NIVEAUX = ['A1', 'A1', 'A2', 'B1', 'B1', 'B2', 'C1'];
 const demarre = () => {
   const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
 
+  if (location.search) $$('a[hreflang]').forEach(l => l.search = location.search);   // garde la provenance
   $('.saut').onclick = e => { e.preventDefault(); $('#contenu').focus(); };
 
   // ---- Phrases reliées mot à mot (accueil) --------------------------------
@@ -190,7 +191,7 @@ const demarre = () => {
       vus.add(z); premier ??= c;
       const e = document.createElement('p');
       e.className = 'err'; e.id = c.id + '-err';
-      e.textContent = T.erreur + (c.type === 'checkbox' ? T.case : c.type === 'radio' || c.tagName === 'SELECT' ? T.choix : v.valueMissing || blanc ? T.vide : c.type === 'email' ? T.email : T.motif);
+      e.textContent = T.erreur + (c.type === 'checkbox' ? T.case : c.type === 'radio' || c.tagName === 'SELECT' ? T.choix : v.valueMissing || blanc ? T.vide : c.type === 'email' ? T.email : c.dataset.motif || T.motif);
       z.append(e);
       (c.type === 'radio' ? z.querySelectorAll('input') : [c]).forEach(x => {
         x.setAttribute('aria-invalid', 'true');
@@ -207,6 +208,9 @@ const demarre = () => {
     e.preventDefault();
     if (!verifie(f)) return;
     const d = new FormData(f), out = f.querySelector('.retour'), btn = f.querySelector('button.plein');
+    // Provenance indiquée dans le lien partagé : ?source=instagram
+    const source = new URLSearchParams(location.search).get('source');
+    if (source) d.append('Source', source.replace(/[^\w-]/g, '').slice(0, 40));
     d.append('Langue du site', document.documentElement.lang);
     const texte = [...d].filter(([, v]) => v).map(([k, v]) => `${k} : ${v}`).join('\n');
     btn.disabled = true;

@@ -69,3 +69,7 @@ Relisez ces fiches régulièrement et changez la date affichée dans `src/demarc
 ## Images
 
 Le logo est `src/logo.svg`, les photos et pictogrammes sont dans `src/images/`.
+
+## Pages pour les réseaux sociaux
+
+Les pages de `LANDING` (dans `build.py`) ne figurent ni dans le menu ni dans Google. Lien à partager : `https://suplingua.com/carte-resident/?source=instagram`. La valeur de `source` est reprise dans l'email reçu.

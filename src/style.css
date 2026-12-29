@@ -119,3 +119,5 @@ img{display:block;max-width:100%;height:auto}.photo{border-radius:16px;width:100
 @media(max-width:560px){.logo svg{height:48px}}
 .haute{aspect-ratio:4/3;object-position:50% 10%}.petite{width:180px}
 @media(max-width:560px){.tetiere nav ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 36px}}
+.landing{align-items:start}.landing h2{font-size:27px;margin-bottom:18px}.landing .coches{margin-top:24px}.court{gap:16px}form.court>.btn{justify-self:stretch}.court .retour:empty{display:none}
+@media(max-width:560px){.reduit nav{width:auto}.reduit nav ul{display:flex;gap:18px}}
