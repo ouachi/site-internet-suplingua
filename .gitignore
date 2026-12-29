@@ -1,0 +1,16 @@
+# Fichiers générés : voir README.md
+site/
+apercu/
+*.zip
+reseaux/images/
+reseaux/index.html
+reseaux/textes.txt
+automatisation/relances.txt
+
+# Secrets et dépendances
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+__pycache__/

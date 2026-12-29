@@ -1,0 +1,33 @@
+<section class="band or tete">
+  <div class="duo haut">
+    <div>
+      <h1>Commencez votre formation en français ou en anglais</h1>
+      <p>Estimez votre niveau, puis envoyez votre demande. Nous revenons vers vous avec une proposition adaptée, sans engagement de votre part.</p>
+      <ul class="coches"><li>Un programme construit autour de votre objectif</li><li>Tous les niveaux, de débutant à avancé</li><li>Tarif et planning communiqués avant toute inscription définitive</li></ul>
+    </div>
+    <div class="carte" id="quiz">
+      <h2>Estimez votre niveau</h2>
+      <div id="quiz-corps"></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="cadre">
+  <h2>Votre demande d'inscription</h2>
+  <form id="f-insc" data-sujet="Demande d'inscription">
+    <fieldset><legend>Langue</legend><div class="choix">
+      <label><input type="radio" id="i-fr" name="Langue" value="Français" required><span>Français</span></label>
+      <label><input type="radio" id="i-en" name="Langue" value="Anglais"><span>Anglais</span></label>
+      <label><input type="radio" id="i-2" name="Langue" value="Français et anglais"><span>Les deux</span></label></div></fieldset>
+    <label>Formation<select id="i-form" name="Formation" required><option value="">Choisir</option><option>Langue générale</option><option>Langue professionnelle</option><option>Préparation à un examen</option><option>Cours particuliers</option><option>Formation en entreprise</option><option>Je souhaite être conseillé</option></select></label>
+    <label>Niveau estimé<select id="i-niv" name="Niveau"><option>Je ne sais pas</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+    <label>Prénom et nom<input id="i-nom" name="Nom" autocomplete="name" required></label>
+    <label>Email<input id="i-mail" type="email" name="Email" autocomplete="email" required></label>
+    <label>Téléphone (facultatif)<input id="i-tel" type="tel" name="Téléphone" autocomplete="tel"></label>
+    <label>Vos disponibilités (facultatif)<input id="i-dispo" name="Disponibilités" placeholder="Par exemple : le soir en semaine"></label>
+    <label class="large">Votre objectif (facultatif)<textarea id="i-obj" name="Objectif" rows="4"></textarea></label>
+    <label class="large ok"><input type="checkbox" id="i-ok" required><span>J'accepte que Suplingua utilise ces informations pour répondre à ma demande.</span></label>
+    <button class="btn plein">Envoyer ma demande</button>
+    <div class="retour large" role="status" hidden></div>
+  </form></div>
+</section>

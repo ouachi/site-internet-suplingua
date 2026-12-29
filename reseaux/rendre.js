@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file://'+__dirname+'/visuels.html');await p.waitForSelector('[data-ok]');
+for(const e of await p.$$('.p')){const id=await e.getAttribute('id');const o=await e.evaluate(x=>[x.scrollHeight-x.clientHeight,x.scrollWidth-x.clientWidth]);if(o[0]>0||o[1]>0)console.log('déborde',id,o);await e.screenshot({path:__dirname+'/images/'+id+'.png'})}await b.close()})()

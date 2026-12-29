@@ -1,0 +1,23 @@
+RELANCES AUTOMATIQUES SUPLINGUA
+
+INSTALLATION
+1. Avec le compte Google du centre, créez un tableau sur sheets.google.com.
+2. Menu Extensions > Apps Script. Remplacez le contenu par celui de relances.gs, puis enregistrez.
+3. Choisissez la fonction « installer », cliquez sur Exécuter et acceptez les autorisations.
+4. Un onglet « Suivi » apparaît. Ajoutez une ligne par élève : prénom, email, formation, statut, dernière activité.
+   Ne remplissez pas les colonnes suivantes : le script s'en charge.
+
+ESSAI
+5. Ajoutez un élève fictif, statut « En cours », dernière activité il y a 8 jours.
+6. Lancez la fonction « verifier ». L'email [ESSAI] arrive chez contact@suplingua.com, pas chez l'élève.
+7. Supprimez les lignes d'essai, passez « essai: true » à « essai: false », puis enregistrez.
+   Important : remettez à vide les colonnes remplies par le script pour tout vrai élève présent pendant l'essai.
+
+AU QUOTIDIEN
+- L'élève a suivi une séance : mettez la date du jour dans « Dernière activité ».
+- Il a terminé : statut « Terminée ». L'email de fin part au passage suivant du script, une seule fois.
+- Il demande l'arrêt des rappels : statut « Ne plus relancer ».
+- Pause convenue ou vacances : inscrivez la date de reprise prévue dans « Dernière activité ».
+
+NOUVELLE FORMATION POUR UN MÊME ÉLÈVE
+Ajoutez une nouvelle ligne.

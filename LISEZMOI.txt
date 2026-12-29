@@ -1,0 +1,14 @@
+SITE SUPLINGUA
+Mise en ligne : envoyez le CONTENU du dossier site/ à la racine de votre hébergement (souvent www/ ou public_html/).
+Formulaires : par défaut, ils ouvrent la messagerie du visiteur avec un email prêt pour contact@suplingua.com.
+  Pour un envoi direct, indiquez l'adresse d'un service de formulaires dans ENVOI, au début de src/site.js et de site/site.js.
+Modifier : textes dans src/, offres dans build.py, puis lancez : python3 build.py
+
+PAIEMENT STRIPE
+1. Dans Stripe, créez deux liens de paiement (Payment Links) : « Acompte » et « Totalité ».
+   Choisissez l'option où le client saisit le montant, puisque chaque proposition a son propre tarif.
+2. Dans les réglages « Après le paiement » de chaque lien, redirigez vers https://suplingua.com/merci.html
+3. Collez les deux liens dans STRIPE, au début de src/site.js et de site/site.js.
+4. Essayez d'abord avec des liens de test, puis remplacez-les par les liens réels.
+Le numéro de proposition apparaît dans Stripe comme référence client (client_reference_id).
+La page merci.html ne prouve pas un paiement : vérifiez toujours dans Stripe.

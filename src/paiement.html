@@ -1,0 +1,26 @@
+<section class="band or tete">
+  <div class="duo haut">
+    <div>
+      <h1>Réglez votre formation en ligne</h1>
+      <p>Munissez-vous de la proposition que nous vous avons envoyée : elle indique son numéro et le montant à régler.</p>
+      <ul class="coches"><li>Vous payez sur la page sécurisée de Stripe</li><li>Suplingua ne voit et ne conserve jamais votre numéro de carte</li><li>Vous vérifiez le montant avant de valider</li></ul>
+    </div>
+    <form id="f-pay" class="carte">
+      <fieldset><legend>Vous réglez</legend><div class="choix">
+        <label><input type="radio" id="p-ac" name="type" value="acompte" checked><span>Un acompte</span></label>
+        <label><input type="radio" id="p-to" name="type" value="total"><span>La totalité</span></label></div></fieldset>
+      <label class="large">Numéro de proposition<input id="p-ref" name="ref" required maxlength="60" pattern="[A-Za-z0-9_\-]+" title="Lettres, chiffres et tirets uniquement" autocomplete="off"></label>
+      <label class="large">Email<input id="p-mail" type="email" name="email" autocomplete="email" required></label>
+      <button class="btn plein" id="p-go">Continuer vers Stripe</button>
+      <div class="retour large" id="p-info" role="status" hidden></div>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <h2>Avant de payer</h2>
+  <div class="faq">
+    <details open><summary>Je n'ai pas encore de proposition. Que faire ?</summary><p>Envoyez d'abord votre <a href="inscription.html">demande d'inscription</a>. Nous confirmons votre niveau, votre programme et le tarif avant tout paiement.</p></details>
+    <details><summary>Où trouver le numéro de proposition ?</summary><p>Il figure sur la proposition reçue par email. Il nous permet de rattacher votre paiement à votre dossier.</p></details>
+    <details><summary>Mon paiement est refusé. Que faire ?</summary><p>Vérifiez les informations saisies, puis contactez votre banque si le refus persiste. Vous pouvez aussi <a href="contact.html">nous écrire</a>, sans jamais indiquer votre numéro de carte.</p></details>
+  </div>
+</section>
