@@ -52,7 +52,6 @@ const PHRASES = [
   {fr: ['Elle', 'parle', 'toujours', 'anglais'], en: [['She', 0], ['always', 2], ['speaks', 1], ['English', 3]]},
   {fr: ['Je', 'vous', 'comprends'], en: [['I', 0], ['understand', 2], ['you', 1]]}
 ];
-const TONS = ['#d9c8f5', '#f1ebfb', '#ff7d1f', '#5a2ca0'];
 
 // Test de niveau : [phrase, réponses, position de la bonne]
 const TEST = {
@@ -90,7 +89,7 @@ const demarre = () => {
       svg.innerHTML = PHRASES[n].en.map(([, i], j) => {
         const a = fr.children[i].getBoundingClientRect(), b = en.children[j].getBoundingClientRect(), m = h / 2;
         const [l, r, L, R] = [a.left, a.right, b.left, b.right].map(v => v - x0);
-        return `<path fill="${TONS[i]}" d="M${l} 0H${r}C${r} ${m} ${R} ${m} ${R} ${h}H${L}C${L} ${m} ${l} ${m} ${l} 0z"/>`;
+        return `<path fill="${getComputedStyle(fr.children[i]).backgroundColor}" d="M${l} 0H${r}C${r} ${m} ${R} ${m} ${R} ${h}H${L}C${L} ${m} ${l} ${m} ${l} 0z"/>`;
       }).join('');
     };
     const montre = () => {

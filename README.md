@@ -44,9 +44,10 @@ Le site vise le niveau AA des WCAG 2.2. À conserver lors des modifications : un
 | Couleur | Code | Usage |
 | --- | --- | --- |
 | Blanc | `#ffffff` | Fond principal |
-| Violet | `#5a2ca0` | Titres, structure, pied de page |
+| Bleu profond | `#17457a` | Titres, structure, pied de page |
 | Orange | `#ff7d1f` | Boutons d'action et repères |
-| Violet foncé | `#2b1455` | Textes, y compris sur fond orange |
-| Lilas | `#f1ebfb` | Fonds de section |
+| Bleu nuit | `#0f2747` | Textes, y compris sur fond orange |
+| Bleu très clair | `#eaf1f9` | Fonds de section |
 
+La palette se règle sur la ligne `:root` de `src/style.css` : tout le site et le logo suivent.
 N'écrivez pas en blanc sur l'orange : le contraste est insuffisant.

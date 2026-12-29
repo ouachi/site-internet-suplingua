@@ -56,7 +56,8 @@ def liens(x, i, apercu):
         return f'href="{"" if i == j or not LANGUES[i][2] else "../"}{"" if i == j else LANGUES[j][2]}{fichier(m[1], j)}"'
     return re.sub(r'href="@(\w+)(?:~(\w+))?"', un, x)
 
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="#ff7d1f" d="M2 3h15c0 17 21 17 21 34H23C23 20 2 20 2 3z"/><path fill="#5a2ca0" d="M23 3h15c0 17-21 17-21 34H2C2 20 23 20 23 3z"/></svg>'
+couleur = lambda n: re.search(rf'--{n}:(#\w+)', (S/'style.css').read_text())[1]  # palette : première ligne de style.css
+LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path fill="var(--or)" d="M2 3h15c0 17 21 17 21 34H23C23 20 2 20 2 3z"/><path fill="var(--base)" d="M23 3h15c0 17-21 17-21 34H2C2 20 23 20 23 3z"/></svg>'
 NAV = [('accueil','Accueil||Home'),('offres','Nos offres||Courses'),('contact','Contact||Contact')]
 def corps(k, i, apercu=False):
     ici = lambda c: ' aria-current="page"' if c == k else ''
@@ -65,7 +66,7 @@ def corps(k, i, apercu=False):
     h = f'''<a class="saut" href="#contenu">[[Aller au contenu||Skip to content]]</a><header><div class="barre"><a href="@accessibilite"{ici('accessibilite')}>[[Accessibilité||Accessibility]]</a><nav aria-label="[[Choix de la langue||Choose a language]]"><ul role="list">{langues}</ul></nav></div>
 <div class="tetiere"><a class="logo" href="@accueil">{LOGO}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><nav aria-label="[[Navigation principale||Main navigation]]"><ul role="list">{nav}<li><a class="btn plein" href="@inscription"{ici('inscription')}>[[Inscription||Enrol]]</a></li></ul></nav></div></header>'''
     pied = ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in [('offres','Nos offres||Courses'),('inscription','Inscription||Enrol'),('contact','Contact||Contact'),('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])
-    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO.replace("#5a2ca0","#fff")}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><p>[[Centre de formation en français et en anglais||French and English training centre]]</p></div><nav aria-label="[[Pied de page||Footer]]"><ul role="list">{pied}</ul></nav><p><a href="mailto:contact@suplingua.com">contact@suplingua.com</a></p></footer>'''
+    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO.replace("var(--base)","#fff")}<span>suplingua</span><span class="vh">[[, accueil||, home]]</span></a><p>[[Centre de formation en français et en anglais||French and English training centre]]</p></div><nav aria-label="[[Pied de page||Footer]]"><ul role="list">{pied}</ul></nav><p><a href="mailto:contact@suplingua.com">contact@suplingua.com</a></p></footer>'''
     return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k]}</main>{f}', i), i, apercu)
 def doc(lang, titre, meta, inner, base='', extra=''):
     return f'''<!DOCTYPE html>
@@ -89,10 +90,10 @@ for i,(c,_,dos) in enumerate(LANGUES):
         (O/dos/fichier(k,i)).write_text(doc(c, ti, m, corps(k,i), '../' if dos else ''))
 (O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in carte)+'</urlset>')
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-(O/'logo.svg').write_text(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
+(O/'logo.svg').write_text(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('var(--or)', couleur('or')).replace('var(--base)', couleur('base')))
 # Aperçu : toutes les pages dans un seul document, montées une par une par site.js
 mod = ''.join(f'<template data-page="{ancre(k,i)}" data-lang="{l[0]}" data-titre="{P[k][1].split("||")[i]}">{corps(k,i,True)}</template>' for i,l in enumerate(LANGUES) for k in P)
-m = '<meta name="claude:search" content="Site web bilingue de Suplingua, centre de formation en français et en anglais : accueil, offres, inscription avec test de niveau, contact, paiement et accessibilité. On change de langue en haut de page. Design blanc, violet et orange. Bilingual school website, landing page.">'
+m = '<meta name="claude:search" content="Site web bilingue de Suplingua, centre de formation en français et en anglais : accueil, offres, inscription avec test de niveau, contact, paiement et accessibilité. On change de langue en haut de page. Design blanc, bleu et orange. Bilingual school website, landing page.">'
 (A/'index.html').write_text(doc('fr', 'Site Suplingua', m, '<div id="app"></div>'+mod))
 for f in ('style.css','site.js'):
     for d in (O, A): shutil.copy(S/f, d/f)
