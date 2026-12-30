@@ -150,3 +150,4 @@ img{display:block;max-width:100%;height:auto}.photo{border-radius:16px;width:100
 @media(max-width:480px){.buts{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.scene li,.tel{border:1px solid}}
 @media(max-width:760px){#test .petite{display:none}}
+.bilan{background:#fff;border:3px solid var(--or);border-radius:16px;padding:clamp(20px,2.6vw,30px);margin-top:24px}.bilan h2{font-size:27px;line-height:1.15}.bilan b{display:block;font-size:clamp(46px,5vw,60px);line-height:1;color:var(--base);margin-bottom:6px}.bilan .btn{margin-top:20px}.bilan h2+p{margin-top:12px}.duo .bilan p+p{margin-top:8px}
