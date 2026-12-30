@@ -250,6 +250,13 @@ const demarre = () => {
   };
   $$('form').forEach(f => { f.noValidate = true; f.addEventListener('input', e => oublie(e.target)); });
 
+  // ---- TCF IRN : objectif choisi par un bouton ou par le lien (?niveau=B1) ---
+  if ($('#f-tcf')) {
+    const vise = n => { const r = $$('#f-tcf [data-n]').find(x => x.dataset.n === n); if (r) { r.checked = true; oublie(r); } };
+    vise((new URLSearchParams(location.search).get('niveau') || '').toUpperCase());
+    $$('[data-niveau]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); vise(a.dataset.niveau); $('#bilan').scrollIntoView(); $('#t-nom').focus({preventScroll: true}); }));
+  }
+
   // ---- Envoi --------------------------------------------------------------
   $$('form[data-sujet]').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();

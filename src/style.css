@@ -151,3 +151,11 @@ img{display:block;max-width:100%;height:auto}.photo{border-radius:16px;width:100
 @media(forced-colors:active){.scene li,.tel{border:1px solid}}
 @media(max-width:760px){#test .petite{display:none}}
 .bilan{background:#fff;border:3px solid var(--or);border-radius:16px;padding:clamp(20px,2.6vw,30px);margin-top:24px}.bilan h2{font-size:27px;line-height:1.15}.bilan b{display:block;font-size:clamp(46px,5vw,60px);line-height:1;color:var(--base);margin-bottom:6px}.bilan .btn{margin-top:20px}.bilan h2+p{margin-top:12px}.duo .bilan p+p{margin-top:8px}
+
+/* Page TCF IRN */
+.buts-tcf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buts-tcf label{position:relative;display:flex}.buts-tcf input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+.buts-tcf span{flex:1;padding:10px 14px;border:2px solid color-mix(in srgb,var(--base) 65%,#999);border-radius:8px;font-size:16px;line-height:1.3;font-weight:600}.buts-tcf b{display:block;font-size:24px;line-height:1.1;font-weight:800;color:var(--base)}
+.buts-tcf input:not(:checked):hover+span{background:var(--clair)}.buts-tcf input:checked+span{background:var(--base);border-color:var(--base);color:#fff}.buts-tcf input:checked+span b{color:#fff}.buts-tcf input:focus-visible+span{outline:3px solid var(--nuit);outline-offset:3px}
+.centre>.note{margin-inline:auto;text-align:center}
+@media(forced-colors:active){.buts-tcf input:checked+span{outline:4px solid Highlight;outline-offset:-6px}}
+.duo h2+p{margin-top:18px}.vue-tcf{margin-top:32px}.vue-tcf .photo{aspect-ratio:16/9;object-position:50% 25%}@media(max-width:1000px){.vue-tcf{display:none}}

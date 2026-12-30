@@ -23,10 +23,11 @@ P = {  # page: (fichiers, titre, description)
  'accessibilite': ('accessibilite.html||accessibility.html', 'Accessibilité | SupLingua||Accessibility | SupLingua', "L'accessibilité du site SupLingua et les moyens de demander de l'aide.||The accessibility of the SupLingua website and how to ask for help."),
  'paiement': ('paiement.html||payment.html', 'Paiement | SupLingua||Payment | SupLingua', "Réglez votre formation SupLingua en ligne, sur la page sécurisée de Stripe.||Pay for your SupLingua course online, on Stripe's secure page."),
  'carte_resident': ('carte-resident/index.html||resident-card/index.html', 'Carte de résident : bilan de français gratuit | SupLingua||Resident card: free French level check | SupLingua', "Faites le point en 15 minutes sur votre niveau de français pour la carte de résident.||Check your level of French for the resident card in 15 minutes."),
+ 'tcf_irn': ('tcf-irn/index.html||tcf-irn/index.html', "Préparation TCF IRN en ligne : A2, B1, B2 | SupLingua||TCF IRN preparation online: A2, B1, B2 | SupLingua", "Préparez le TCF IRN en ligne : A2 pour la carte pluriannuelle, B1 pour la carte de résident, B2 pour la naturalisation. Bilan gratuit de 15 minutes.||Prepare for the TCF IRN online: A2 for a multi-year permit, B1 for a resident card, B2 for citizenship. Free 15-minute assessment."),
  'merci': ('merci.html||thank-you.html', 'Merci | SupLingua||Thank you | SupLingua', "Suite de votre paiement.||After your payment."),
 }
-LANDING = ('carte_resident',)  # pages pour les réseaux sociaux : hors menu, avec un en-tête réduit
-PRIVE = ('paiement', 'merci') + LANDING  # pages non proposées aux moteurs de recherche
+LANDING = ('carte_resident', 'tcf_irn')  # pages pour les réseaux sociaux : hors menu, avec un en-tête réduit
+PRIVE = ('paiement', 'merci', 'carte_resident')  # pages non proposées aux moteurs de recherche
 F, E, EX = 'Français', 'Anglais', 'Préparation à un examen'
 OFF = [ # filtre, titre, langue, formation, niveaux, pour qui, contenu
  ('fr','Séjour et nationalité||Residence and citizenship',F,'','A1 à B2||A1 to B2','Vous préparez une carte de séjour, une carte de résident ou la nationalité.||You are applying for a residence permit, a resident card or citizenship.',['Entraînement aux épreuves du TCF ou du TEF||Practice for the TCF or TEF papers','Français des démarches et du quotidien||French for paperwork and everyday life','Point régulier sur le niveau visé||Regular review against your target level']),
@@ -140,6 +141,9 @@ def whatsapp(classe, texte, msg=None):
     msg = msg or 'Bonjour, je souhaite des informations sur vos formations.||Hello, I would like some information about your courses.'
     adr = '||'.join(f"https://wa.me/{re.sub(r'[^0-9]', '', WHATSAPP)}?text={quote(m)}" for m in msg.split('||'))
     return f'<a class="{classe}" href="[[{adr}]]" target="_blank" rel="noopener">{BULLE}<span>{texte}</span><span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a>'
+MOTS = {  # message WhatsApp déjà écrit, par page
+ 'carte_resident': 'B1 : bonjour, je souhaite un bilan gratuit pour la carte de résident.||B1: hello, I would like a free level check for the resident card.',
+ 'tcf_irn': 'BILAN : bonjour, je prépare le TCF IRN et je souhaite un bilan gratuit. Mon objectif : ||BILAN: hello, I am preparing for the TCF IRN and would like a free assessment. My target level: '}
 def corps(k, i, apercu=False):
     ici = lambda c: ' aria-current="page"' if c == k else ''
     langues = ''.join(f'<li><a href="@{k}~{c}" lang="{c}" hreflang="{c}"{" aria-current=true" if j == i else ""}>{n}</a></li>' for j,(c,n,_) in enumerate(LANGUES))
@@ -154,7 +158,7 @@ def corps(k, i, apercu=False):
 <div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
     if k in LANDING:
         f = '''<footer class="nuit"><p>[[SupLingua, centre de formation||SupLingua, training centre]]</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p><p><a href="@accessibilite">[[Accessibilité||Accessibility]]</a></p></footer>'''
-    return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k].replace('{{whatsapp}}', whatsapp('btn plein', '[[Écrire sur WhatsApp||Message us on WhatsApp]]', 'B1 : bonjour, je souhaite un bilan gratuit pour la carte de résident.||B1: hello, I would like a free level check for the resident card.' if k in LANDING else None)).replace('{{images}}', ('' if apercu else racine(k, i)) + 'images/').replace('{{numero}}', WHATSAPP.replace(' ', chr(160)))}</main>{f}', i), k, i, apercu)
+    return liens(traduit(f'{h}<main id="contenu" tabindex="-1">{SRC[k].replace('{{whatsapp}}', whatsapp('btn plein', '[[Écrire sur WhatsApp||Message us on WhatsApp]]', MOTS.get(k))).replace('{{images}}', ('' if apercu else racine(k, i)) + 'images/').replace('{{numero}}', WHATSAPP.replace(' ', chr(160)))}</main>{f}', i), k, i, apercu)
 V = '?v=' + hashlib.sha256((S/'style.css').read_bytes() + (S/'site.js').read_bytes()).hexdigest()[:8]  # change à chaque modification : le navigateur recharge
 def doc(lang, titre, meta, inner, base='', extra=''):
     return f'''<!DOCTYPE html>
@@ -171,10 +175,10 @@ def donnees(k, i, ti, de):
     ecole = {'@type': 'EducationalOrganization', '@id': SITE + '#ecole', 'name': 'SupLingua', 'url': SITE, 'logo': SITE + 'images/logo-email.png', 'email': 'support@suplingua.com', 'telephone': WHATSAPP, 'knowsLanguage': ['fr', 'en']}
     g = [ecole]
     if k == 'accueil': g.append({'@type': 'WebSite', 'name': 'SupLingua', 'url': url(k, i), 'inLanguage': LANGUES[i][0], 'publisher': {'@id': ecole['@id']}})
-    if k in ('francais', 'anglais'): g.append({'@type': 'Course', 'name': ti.split(' | ')[0], 'description': de, 'url': url(k, i), 'inLanguage': 'fr' if k == 'francais' else 'en', 'provider': {'@id': ecole['@id']}})
+    if k in ('francais', 'anglais', 'tcf_irn'): g.append({'@type': 'Course', 'name': ti.split(' | ')[0], 'description': de, 'url': url(k, i), 'inLanguage': 'en' if k == 'anglais' else 'fr', 'provider': {'@id': ecole['@id']}})
     if k != 'accueil': g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'SupLingua', 'item': url('accueil', i)}, {'@type': 'ListItem', 'position': 2, 'name': ti.split(' | ')[0], 'item': url(k, i)}]})
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
-IMG = {'francais': 'cours-francais', 'anglais': 'accueil-centre', 'demarches': 'accueil-centre'}
+IMG = {'francais': 'cours-francais', 'tcf_irn': 'cours-francais', 'anglais': 'accueil-centre', 'demarches': 'accueil-centre'}
 for i,(c,_,dos) in enumerate(LANGUES):
     (O/dos).mkdir(exist_ok=True)
     for k,(_,ti,de) in P.items():
