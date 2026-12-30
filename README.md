@@ -15,6 +15,7 @@ python3 build.py
 ```
 
 Le site à héberger est créé dans `site/`, l'aperçu en une page dans `apercu/`. Ces dossiers ne sont pas enregistrés dans Git.
+`build.py` a besoin de Pillow (`pip install pillow`) : il prépare des photos plus légères pour les téléphones.
 Mise en ligne, formulaires et paiement Stripe : voir `LISEZMOI.txt`.
 
 ## Générer les visuels des posts
@@ -58,13 +59,20 @@ Le numéro figure à deux endroits : `WHATSAPP` dans `build.py` (boutons) et dan
 
 ## Niveaux de français et démarches
 
-Les règles affichées (accueil, `src/demarches.html`, contact, `src/site.js`) ont été vérifiées le 29 décembre 2026 :
+Les règles affichées (accueil, `src/francais.html`, `src/demarches.html`, contact, `src/site.js`) ont été vérifiées le 29 décembre 2026 :
 
 - titres de séjour : https://www.service-public.gouv.fr/particuliers/vosdroits/F34501
 - nationalité : https://www.service-public.gouv.fr/particuliers/vosdroits/F11926
 - examen civique : https://formation-civique.interieur.gouv.fr/
 
 Relisez ces fiches régulièrement et changez la date affichée dans `src/demarches.html` après chaque vérification.
+
+## Référencement
+
+- Adresse principale : `https://suplingua.com`. `src/htaccess.txt` devient `site/.htaccess` : redirections 301 (www, http, index.html), cache et compression.
+- `build.py` écrit pour chaque page le titre, la description, robots, canonical, hreflang et les données schema.org, ainsi que `sitemap.xml` et `robots.txt`.
+- Pages de langue : `src/francais.html` et `src/anglais.html`. Dialogues : `SCENES`. Téléphone animé : `TEL`, dans `build.py`.
+- Photos : `{{photo:nom|[[texte alternatif||alt text]]|1 si en haut de page|classe}}`.
 
 ## Images
 

@@ -16,6 +16,7 @@ const TEXTES = {
     notes: ["En anglais, l'adjectif se place avant le nom.", "En anglais, « always » se place avant le verbe.", "En anglais, le pronom complément suit le verbe."],
     filtre: n => `${n} formations affichées`,
     langues: {Français: 'Français', Anglais: 'Anglais'}, en: {Français: 'français', Anglais: 'anglais'},
+    debutUn: 'Des questions de plus en plus difficiles, sans limite de temps.', commencer: 'Commencer le test', tradOui: 'Masquer la traduction', tradNon: 'Afficher la traduction',
     debut: 'Six questions de difficulté croissante. Quelle langue voulez-vous tester ?', question: i => `Question ${i} sur 6`, trou: 'mot manquant',
     resultat: l => `Votre niveau estimé en ${l}`, score: n => `${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} sur 6. Cette estimation est indicative : nous la confirmerons avec vous.`,
     papiers: 'Niveaux demandés : A2 pour une carte de séjour pluriannuelle, B1 pour une carte de résident, B2 pour la nationalité.',
@@ -30,6 +31,7 @@ const TEXTES = {
     notes: ['In English, the adjective comes before the noun.', 'In English, “always” comes before the verb.', 'In English, the object pronoun follows the verb.'],
     filtre: n => `${n} courses shown`,
     langues: {Français: 'French', Anglais: 'English'}, en: {Français: 'French', Anglais: 'English'},
+    debutUn: 'The questions get harder, and there is no time limit.', commencer: 'Start the test', tradOui: 'Hide the translation', tradNon: 'Show the translation',
     debut: 'Six questions of increasing difficulty. Which language would you like to test?', question: i => `Question ${i} of 6`, trou: 'missing word',
     resultat: l => `Your estimated level in ${l}`, score: n => `${n} correct answer${n === 1 ? '' : 's'} out of 6. This is only an estimate: we will confirm it with you.`,
     papiers: 'Levels required: A2 for a multi-year residence permit, B1 for a resident card, B2 for citizenship.',
@@ -75,6 +77,7 @@ const TEST = {
 };
 const NIVEAUX = ['A1', 'A1', 'A2', 'B1', 'B1', 'B2', 'C1'];
 
+let arrete;   // écoute du défilement, retirée quand l'aperçu change de page
 const demarre = () => {
   const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
 
@@ -124,14 +127,20 @@ const demarre = () => {
   if ($('#f-cont')) { const o = reprend(); if (o?.sujet) $('#c-suj').value = o.sujet; }
   if ($('#f-insc')) {
     const o = reprend();
-    if (o?.langue !== undefined) { $$('[name=Langue]').forEach(r => r.checked = r.value === o.langue); $('#i-form').value = o.formation; }
+    if (o?.langue !== undefined) { $$('[name=Langue]').forEach(r => r.checked = r.value === o.langue); $('#i-form').value = o.formation; if (o.niveau) $('#i-niv').value = o.niveau; }
   }
 
   // ---- Test de niveau -----------------------------------------------------
   if ($('#quiz')) {
     const c = $('#quiz-corps');
     let lg, i, ok;
+    const seul = $('#quiz').dataset.test;   // page d'une seule langue
     const debut = () => {
+      if (seul) {
+        c.innerHTML = `<p tabindex="-1" class="deb">${T.debutUn}</p><div class="acts"><button type="button" class="btn plein">${T.commencer}</button></div>`;
+        c.querySelector('button').onclick = () => { lg = seul; i = ok = 0; question(); };
+        return;
+      }
       c.innerHTML = `<p tabindex="-1" class="deb">${T.debut}</p><div class="acts">${Object.keys(TEST).map(l => `<button type="button" class="btn plein" data-l="${l}">${T.langues[l]}</button>`).join('')}</div>`;
       c.querySelectorAll('button').forEach(b => b.onclick = () => { lg = b.dataset.l; i = ok = 0; question(); });
     };
@@ -148,6 +157,7 @@ const demarre = () => {
       c.querySelector('.q').focus({preventScroll: true});
       $('#q-re').onclick = () => { debut(); c.querySelector('.deb').focus({preventScroll: true}); };
       $('#q-suite').onclick = () => {
+        if (seul) { garde({langue: lg, formation: '', niveau: nv}); $('#vers-insc').click(); return; }
         $('#i-niv').value = nv;
         $$('[name=Langue]').forEach(r => r.checked = r.value === lg);
         $('#f-insc').scrollIntoView();
@@ -155,6 +165,43 @@ const demarre = () => {
       };
     };
     debut();
+  }
+
+  // ---- Dialogues ------------------------------------------------------------
+  if ($('.scenes')) {
+    const b = $$('.scenes .choix button');
+    b.forEach((x, i) => x.onclick = () => {
+      b.forEach(y => y.setAttribute('aria-pressed', y === x));
+      $$('.scene').forEach((s, k) => s.hidden = k !== i);
+    });
+    $('#trad').onclick = e => {
+      const oui = e.target.getAttribute('aria-pressed') !== 'true';
+      e.target.setAttribute('aria-pressed', oui);
+      e.target.textContent = oui ? T.tradOui : T.tradNon;
+      $$('.trad').forEach(x => x.hidden = !oui);
+    };
+  }
+
+  // ---- Téléphone : il pivote avec le défilement -----------------------------
+  arrete?.abort(); arrete = new AbortController();
+  const zoneTel = $('.mobile');
+  if (zoneTel) {
+    const tel = $('.tel'), cadre = $('.scene-tel'), calme = matchMedia('(prefers-reduced-motion:reduce)');
+    let prevu = 0;
+    const tourne = () => {
+      prevu = 0;
+      const r = zoneTel.getBoundingClientRect(), course = r.height - innerHeight;
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const brut = calme.matches ? 1 : course > 200 ? -r.top / course : (innerHeight - r.top) / (innerHeight + r.height);
+      const x = Math.min(1, Math.max(0, (brut - .22) / .5)), p = x * x * (3 - 2 * x);
+      tel.style.setProperty('--p', p.toFixed(4));
+      tel.style.setProperty('--s', (1 + p * (Math.min(1.1, cadre.clientWidth * .93 / tel.offsetHeight) - 1)).toFixed(4));
+      zoneTel.classList.toggle('pano', p > .5);
+    };
+    const demande = () => { prevu ||= requestAnimationFrame(tourne); };
+    addEventListener('scroll', demande, {passive: true, signal: arrete.signal});
+    addEventListener('resize', demande, {signal: arrete.signal});
+    tourne();
   }
 
   // ---- Copier -------------------------------------------------------------
@@ -253,7 +300,7 @@ const demarre = () => {
 // ---- Aperçu en un seul document : une page par #nom ; sinon, page normale --
 if ($('#app')) {
   const monte = focus => {
-    const h = location.hash.slice(1);
+    const [h, cible] = location.hash.slice(1).split('/');
     if (h === 'contenu') return;
     const m = $$('template[data-page]').find(t => t.dataset.page === h) || $('template[data-page]');
     document.documentElement.lang = m.dataset.lang;
@@ -261,6 +308,7 @@ if ($('#app')) {
     $('#app').replaceChildren(m.content.cloneNode(true));
     demarre();
     if (focus) { scrollTo(0, 0); $('#contenu').focus({preventScroll: true}); }
+    if (cible) document.getElementById(cible)?.scrollIntoView();
   };
   addEventListener('hashchange', () => monte(true));
   // Une mise à jour de l'aperçu ne doit pas effacer ce qui a été saisi
