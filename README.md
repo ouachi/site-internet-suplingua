@@ -6,7 +6,7 @@ Site de SupLingua, centre de formation en français et en anglais.
 | --- | --- |
 | `src/`, `build.py` | Pages, styles et script du site ; offres et navigation dans `build.py` |
 | `automatisation/` | Script Google Sheets des emails de fin de formation et des relances |
-| `reseaux/` | Textes et visuels des posts de lancement |
+| `reseaux/` | Posts actuels : `pro.js` et `textes-pro.txt` (le reste : ancienne version) |
 
 ## Générer le site
 
