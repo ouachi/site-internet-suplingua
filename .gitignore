@@ -16,3 +16,4 @@ node_modules/
 __pycache__/
 reseaux/pro/
 campagne/plan.html
+campagne/flyer/*.html
