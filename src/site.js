@@ -276,7 +276,6 @@ const demarre = () => {
     $('#s-dates').hidden = vide;
   };
   if (table) trie();
-  $$('[data-fin]').forEach(z => z.hidden = z.dataset.fin < auj);
   const montreDates = l => {
     l = l.filter(d => vrai(d.jour) && d.jour >= auj && d.examen && d.centre).sort((a, b) => a.jour < b.jour ? -1 : 1);
     if (!l.length) return;   // tableau pas encore rempli : on garde les dates de la page

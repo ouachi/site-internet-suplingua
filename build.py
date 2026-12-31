@@ -22,7 +22,8 @@ P = {  # page: (fichiers, titre, description)
  'nationalite': ('nationalite-francaise.html||french-citizenship.html', "Nationalité française : conditions et dossier | SupLingua||French citizenship: conditions and documents | SupLingua", "Naturalisation ou mariage : conditions, niveau B2, examen civique, pièces du dossier, timbre fiscal et délai de réponse, expliqués simplement.||Naturalisation or marriage: conditions, level B2, civic exam, documents, tax stamp and reply times, explained simply."),
  'tests': ('tcf-irn-ou-tef-irn.html||tcf-irn-or-tef-irn.html', "TCF IRN ou TEF IRN : les différences | SupLingua||TCF IRN or TEF IRN: the differences | SupLingua", "Comparez le TCF IRN et le TEF IRN : épreuves, nombre de questions, durée et validité de l'attestation pour un titre de séjour ou la nationalité.||Compare the TCF IRN and TEF IRN: papers, number of questions, length and certificate validity for a residence permit or citizenship."),
  'civique': ('examen-civique.html||civic-exam.html', "Examen civique : questions, durée, préparation | SupLingua||French civic exam: questions, length, preparation | SupLingua", "Examen civique : 40 questions, 32 bonnes réponses, 45 minutes. Qui doit le passer et comment le préparer gratuitement avec les documents officiels.||French civic exam: 40 questions, 32 correct answers, 45 minutes. Who has to take it and how to prepare for free with official documents."),
- 'dates_tcf': ('dates-tcf-irn-tef-irn-lille.html||tcf-irn-tef-irn-dates-lille.html', "Dates et inscription au TCF IRN | SupLingua||TCF IRN dates and registration | SupLingua", "Comment trouver une date de TCF IRN près de Lille ou ailleurs : carte officielle des centres, délai des résultats et délai pour repasser le test.||How to find a TCF IRN date near Lille or elsewhere: official map of centres, time to get results and wait before a retake."),
+ 'prepa_civique': ('preparation-examen-civique.html||civic-exam-preparation.html', "Préparation examen civique en ligne | SupLingua||French civic exam preparation online | SupLingua", "Préparez l'examen civique en ligne en quatre séances : méthode visuelle, mises en situation et examen blanc. Bilan gratuit de 15 minutes.||Prepare for the French civic exam online in four sessions: visual method, real-life situations and mock exam. Free 15-minute assessment."),
+ 'dates_tcf': ('dates-tcf-irn-tef-irn-lille.html||tcf-irn-tef-irn-dates-lille.html', "Centres TCF IRN, TEF IRN et examen civique | SupLingua||TCF IRN, TEF IRN and civic exam centres | SupLingua", "Trouvez un centre de TCF IRN, de TEF IRN ou d'examen civique près de Lille ou ailleurs avec les cartes officielles, et réservez au bon moment.||Find a TCF IRN, TEF IRN or civic exam centre near Lille or elsewhere with the official maps, and book at the right time."),
  'offres': ('offres.html||courses.html', "Formations en français et en anglais, A1 à C2 | SupLingua||French and English courses, A1 to C2 | SupLingua", "Langue générale, professionnelle, préparation aux examens, cours particuliers et entreprises : comparez nos formations en français et en anglais.||General and professional language, exam preparation, private lessons and company training: compare our French and English courses."),
  'inscription': ('inscription.html||enrol.html', "Inscription et bilan de niveau gratuit | SupLingua||Enrolment and free level assessment | SupLingua", "Cours de français ou d'anglais : demandez votre bilan gratuit de 15 minutes, en visio ou par téléphone, pour définir votre niveau. Sans engagement.||French or English courses: request your free 15-minute assessment, by video call or phone, to find out your level. No obligation."),
  'contact': ('contact.html||contact.html', "Contact : cours de français et d'anglais | SupLingua||Contact us: French and English courses | SupLingua", "Une question sur un cours de français ou d'anglais, un tarif ou un examen ? Écrivez à SupLingua par WhatsApp, par email ou avec le formulaire.||A question about a French or English course, a price or an exam? Contact SupLingua by WhatsApp, email or the form."),
@@ -50,11 +51,8 @@ INFOS = [('sejour','Titres de séjour||Residence permits','Carte pluriannuelle e
  ('demarches','Niveau de français demandé||Required level of French','A2, B1 ou B2 selon le document||A2, B1 or B2 depending on the document'),
  ('tests','TCF IRN ou TEF IRN||TCF IRN or TEF IRN','Les épreuves et les durées||Papers and timings'),
  ('civique','Examen civique||Civic exam','Qui le passe et comment le préparer||Who takes it and how to prepare'),
- ('dates_tcf','Dates et inscription||Dates and registration','Trouver un centre et réserver||Find a centre and book')]
-# TCF Tout Public de l'Université de Lille (le Centre de langues ne propose pas le TCF IRN). Caché après « data-fin ».
-# Source : https://clil.univ-lille.fr/certifications/tcf/ (relevé le 31 décembre 2026)
-ULILLE = '''<section class="band ulille" data-fin="2027-02-12"><div class="carte claire"><h2>[[À l'Université de Lille : le TCF Tout Public||At the University of Lille: the TCF Tout Public]]</h2><p>[[Pour un projet personnel, professionnel ou d'études. Pour un titre de séjour ou la nationalité, demandez le <strong>TCF IRN</strong>, que l'université ne propose pas.||For personal, work or study plans. For a residence permit or citizenship, ask for the <strong>TCF IRN</strong>, which the university does not offer.]]</p><ul><li>[[Prochain test : <strong>12 février 2027</strong>||Next test: <strong>12 February 2027</strong>]]</li><li>[[Inscriptions du 6 au 12 janvier 2027||Registration from 6 to 12 January 2027]]</li><li>[[Prix : 120 €, ou 220 € avec l'écrit et l'oral||Price: €120, or €220 with writing and speaking]]</li></ul><p><a href="https://clil.univ-lille.fr/certifications/tcf/" target="_blank" rel="noopener">[[Site du Centre de langues de l'Université de Lille||University of Lille Language Centre website (in French)]]<span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a></p></div></section>
-'''
+ ('dates_tcf',"Dates et centres d'examen||Exam dates and centres",'Trouver un centre et réserver||Find a centre and book'),
+ ('prepa_civique',"Se préparer à l'examen civique||Prepare for the civic exam",'Notre préparation courte, en ligne||Our short online course')]
 RESEAUX = {  # nom : (adresse, dessin de l'icône). Retirer une ligne pour enlever le lien
  'Instagram': ('https://www.instagram.com/suplingua/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
  'Facebook': ('https://www.facebook.com/share/1AZXbQfy3K/', '<path fill="currentColor" stroke="none" d="M14 21v-7h3l.6-3.5H14V8.3c0-1.1.5-1.8 1.9-1.8h1.8V3.3S16.5 3 15.2 3C12.4 3 10.5 4.7 10.5 7.7v2.8H7.4V14h3.1v7z"/>')}
@@ -63,6 +61,7 @@ PRIVE = ('paiement', 'merci', 'carte_resident')  # pages non proposées aux mote
 F, E, EX = 'Français', 'Anglais', 'Préparation à un examen'
 OFF = [ # filtre, titre, langue, formation, niveaux, pour qui, contenu
  ('fr','Séjour et nationalité||Residence and citizenship',F,'','A1 à B2||A1 to B2','Vous préparez une carte de séjour, une carte de résident ou la nationalité.||You are applying for a residence permit, a resident card or citizenship.',['Entraînement aux épreuves du TCF ou du TEF||Practice for the TCF or TEF papers','Français des démarches et du quotidien||French for paperwork and everyday life','Point régulier sur le niveau visé||Regular review against your target level']),
+ ('fr','Préparation à l’examen civique||Civic exam preparation',F,"Préparation à l'examen civique",'A2 à B2||A2 to B2','Vous demandez une première carte pluriannuelle, une carte de résident ou la naturalisation.||You are applying for a first multi-year permit, a resident card or naturalisation.',['Les cinq thèmes, expliqués simplement||The five topics, explained simply','Mises en situation de la vie courante||Everyday real-life situations','Examen blanc de 40 questions||40-question mock exam'],'prepa_civique'),
  ('fr','Français général||General French',F,'Langue générale','A1 à C2||A1 to C2','Vous vivez, étudiez ou souhaitez vous installer dans un pays francophone.||You live, study or plan to settle in a French-speaking country.',['Conversation et compréhension||Conversation and comprehension','Grammaire et vocabulaire en contexte||Grammar and vocabulary in context','Écrits du quotidien||Everyday writing']),
  ('fr','Français professionnel||Professional French',F,'Langue professionnelle','A2 à C1||A2 to C1','Vous travaillez ou cherchez un emploi en français.||You work or are looking for a job in French.',['Emails, comptes rendus, présentations||Emails, reports, presentations','Réunions et téléphone||Meetings and phone calls','CV et entretien||CV and interview']),
  ('fr','DELF, DALF et TCF||DELF, DALF and TCF',F,EX,'A1 à C2||A1 to C2','Vous devez prouver votre niveau de français pour un dossier ou un diplôme.||You need to prove your level of French for an application or a diploma.',['Format et consignes des épreuves||Exam format and instructions','Entraînements chronométrés||Timed practice','Oral blanc commenté||Mock oral with feedback']),
@@ -74,9 +73,10 @@ OFF = [ # filtre, titre, langue, formation, niveaux, pour qui, contenu
 ]
 t = lambda x: f'[[{x}]]'
 def offre(o):
-    k,ti,l,f,n,q,c = o
+    k,ti,l,f,n,q,c = o[:7]
+    plus = f'<a class="fleche" href="@{o[7]}">[[Voir le programme||See the programme]]<span class="vh"> : {t(ti)}</span></a>' if len(o) > 7 else ''
     fr,en = ti.split('||')
-    return f'''<article data-l="{k}"><div><h2>{t(ti)}</h2><p class="niv">{t(n)}</p></div><p>{t(q)}</p><ul>{''.join(f'<li>{t(x)}</li>' for x in c)}</ul><a class="btn plein" href="@inscription" data-langue="{l}" data-formation="{f}">[[Demander||Request]]<span class="vh"> : {t(ti)}</span></a></article>'''
+    return f'''<article data-l="{k}"><div><h2>{t(ti)}</h2><p class="niv">{t(n)}</p></div><p>{t(q)}</p><ul>{''.join(f'<li>{t(x)}</li>' for x in c)}</ul>{plus}<a class="btn plein" href="@inscription" data-langue="{l}" data-formation="{f}">[[Demander||Request]]<span class="vh"> : {t(ti)}</span></a></article>'''
 
 # ---- Photos : {{photo:nom|texte alternatif|1 si en haut de page|classe}} -----
 TAILLES = {}
@@ -139,8 +139,8 @@ prepare_images()
 def macros(x):
     x = re.sub(r'\{\{photo:([\w-]+)\|(\[\[.*?\]\])?\|(\w*)\|?(\w*)\}\}', photo, x)
     return re.sub(r'\{\{tel:(\w+)\}\}', tel, re.sub(r'\{\{scenes:(\w+)\}\}', scenes, x))
-SRC = {k: macros((S/f'{k}.html').read_text().replace('{{offres}}', ''.join(map(offre, OFF))).replace('{{dates}}', ''.join(map(date_ligne, DATES))).replace('{{ulille}}', ULILLE).replace('{{rubriques}}', '<ul class="rubriques" role="list">' + ''.join(f'<li><a href="@{p}"><b>{t(n)}</b><span>{t(d)}</span></a></li>' for p,n,d in INFOS if p != k) + '</ul>')) for k in P}
-for k in ('accueil', 'francais', 'anglais', 'tcf_irn'):
+SRC = {k: macros((S/f'{k}.html').read_text().replace('{{offres}}', ''.join(map(offre, OFF))).replace('{{dates}}', ''.join(map(date_ligne, DATES))).replace('{{rubriques}}', '<ul class="rubriques" role="list">' + ''.join(f'<li><a href="@{p}"><b>{t(n)}</b><span>{t(d)}</span></a></li>' for p,n,d in INFOS if p != k) + '</ul>')) for k in P}
+for k in ('accueil', 'francais', 'anglais', 'tcf_irn', 'prepa_civique'):
     assert SRC[k].count('<section class="band nuit fin">') == 1, k
     SRC[k] = SRC[k].replace('<section class="band nuit fin">', AVIS + '<section class="band nuit fin">')
 
@@ -176,7 +176,8 @@ def whatsapp(classe, texte, msg=None):
     msg = msg or 'Bonjour, je souhaite des informations sur vos formations.||Hello, I would like some information about your courses.'
     adr = '||'.join(f"https://wa.me/{re.sub(r'[^0-9]', '', WHATSAPP)}?text={quote(m)}" for m in msg.split('||'))
     return f'<a class="{classe}" href="[[{adr}]]" target="_blank" rel="noopener">{BULLE}<span>{texte}</span><span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a>'
-MOTS = {  # message WhatsApp déjà écrit, par page
+MOTS = {
+ 'prepa_civique': "CIVIQUE : bonjour, je prépare l'examen civique et je souhaite un bilan gratuit. Ma démarche et ma date : ||CIVIQUE: hello, I am preparing for the civic exam and would like a free assessment. My application and date: ",  # message WhatsApp déjà écrit, par page
  'carte_resident': 'B1 : bonjour, je souhaite un bilan gratuit pour la carte de résident.||B1: hello, I would like a free level check for the resident card.',
  'tcf_irn': 'BILAN : bonjour, je prépare le TCF IRN et je souhaite un bilan gratuit. Mon objectif : ||BILAN: hello, I am preparing for the TCF IRN and would like a free assessment. My target level: '}
 def corps(k, i, apercu=False):
@@ -192,7 +193,7 @@ def corps(k, i, apercu=False):
     colonne = lambda titre, pages: f'<nav aria-label="{t(titre)}"><h2>{t(titre)}</h2><ul role="list">' + ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in pages) + '</ul></nav>'
     suivre = ''.join(f'<li><a href="{adr}" title="{nom}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><span class="vh">SupLingua [[sur||on]] {nom} [[(nouvelle fenêtre)||(new window)]]</span></a></li>' for nom,(adr,ic) in RESEAUX.items())
     f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO2}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français et d'anglais en ligne||Online French and English courses]]</p><ul role="list" class="suivre" aria-label="[[Nos réseaux sociaux||Our social media]]">{suivre}</ul></div>
-{colonne('Se former||Learn', [('francais','Cours de français||French courses'),('anglais',"Cours d'anglais||English courses"),('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('guide','Informations||Information'),('dates_tcf','Dates du TCF IRN||TCF IRN dates'),('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
+{colonne('Se former||Learn', [('francais','Cours de français||French courses'),('anglais',"Cours d'anglais||English courses"),('demarches','Séjour et nationalité||Residence and citizenship'),('prepa_civique','Examen civique||Civic exam'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('guide','Informations||Information'),('dates_tcf',"Centres d'examen||Exam centres"),('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
 <div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
     if k in LANDING:
         f = '''<footer class="nuit"><p>[[SupLingua, centre de formation||SupLingua, training centre]]</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p><p><a href="@accessibilite">[[Accessibilité||Accessibility]]</a></p></footer>'''
@@ -213,7 +214,7 @@ def donnees(k, i, ti, de):
     ecole = {'@type': 'EducationalOrganization', '@id': SITE + '#ecole', 'name': 'SupLingua', 'url': SITE, 'logo': SITE + 'images/logo-email.png', 'email': 'support@suplingua.com', 'telephone': WHATSAPP, 'knowsLanguage': ['fr', 'en'], 'sameAs': [a for a,_ in RESEAUX.values() if '/share/' not in a]}
     g = [ecole]
     if k == 'accueil': g.append({'@type': 'WebSite', 'name': 'SupLingua', 'url': url(k, i), 'inLanguage': LANGUES[i][0], 'publisher': {'@id': ecole['@id']}})
-    if k in ('francais', 'anglais', 'tcf_irn'): g.append({'@type': 'Course', 'name': ti.split(' | ')[0], 'description': de, 'url': url(k, i), 'inLanguage': 'en' if k == 'anglais' else 'fr', 'provider': {'@id': ecole['@id']}})
+    if k in ('francais', 'anglais', 'tcf_irn', 'prepa_civique'): g.append({'@type': 'Course', 'name': ti.split(' | ')[0], 'description': de, 'url': url(k, i), 'inLanguage': 'en' if k == 'anglais' else 'fr', 'provider': {'@id': ecole['@id']}})
     if k != 'accueil': g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'SupLingua', 'item': url('accueil', i)}, {'@type': 'ListItem', 'position': 2, 'name': ti.split(' | ')[0], 'item': url(k, i)}]})
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
 IMG = {'francais': 'cours-francais', 'tcf_irn': 'cours-francais', 'anglais': 'accueil-centre', 'demarches': 'accueil-centre'}
