@@ -28,7 +28,7 @@ P = {  # page: (fichiers, titre, description)
 }
 RESEAUX = {  # nom : (adresse, dessin de l'icône). Retirer une ligne pour enlever le lien
  'Instagram': ('https://www.instagram.com/suplingua/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
- 'Facebook': ('https://www.facebook.com/share/1AZXbQfy3K/', '<path d="M14 21v-7h3l.6-3.5H14V8.3c0-1.1.5-1.8 1.9-1.8h1.8V3.3S16.5 3 15.2 3C12.4 3 10.5 4.7 10.5 7.7v2.8H7.4V14h3.1v7z"/>')}
+ 'Facebook': ('https://www.facebook.com/share/1AZXbQfy3K/', '<path fill="currentColor" stroke="none" d="M14 21v-7h3l.6-3.5H14V8.3c0-1.1.5-1.8 1.9-1.8h1.8V3.3S16.5 3 15.2 3C12.4 3 10.5 4.7 10.5 7.7v2.8H7.4V14h3.1v7z"/>')}
 LANDING = ('carte_resident', 'tcf_irn')  # pages pour les réseaux sociaux : hors menu, avec un en-tête réduit
 PRIVE = ('paiement', 'merci', 'carte_resident')  # pages non proposées aux moteurs de recherche
 F, E, EX = 'Français', 'Anglais', 'Préparation à un examen'
@@ -156,8 +156,8 @@ def corps(k, i, apercu=False):
     if k in LANDING:
         h = f'''<a class="saut" href="#contenu">[[Aller au contenu||Skip to content]]</a><header class="tetiere reduit"><a class="logo" href="@accueil">{LOGO1}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><nav aria-label="[[Choix de la langue||Choose a language]]"><ul role="list">{langues}</ul></nav></header>'''
     colonne = lambda titre, pages: f'<nav aria-label="{t(titre)}"><h2>{t(titre)}</h2><ul role="list">' + ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in pages) + '</ul></nav>'
-    suivre = ''.join(f'<li><a href="{adr}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{nom}<span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a></li>' for nom,(adr,ic) in RESEAUX.items())
-    f = f'''<nav class="suivre" aria-labelledby="suivre"><h2 id="suivre">[[Suivez-nous||Follow us]]</h2><ul role="list">{suivre}</ul></nav><footer class="nuit"><div><a class="logo" href="@accueil">{LOGO2}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français et d'anglais en ligne||Online French and English courses]]</p></div>
+    suivre = ''.join(f'<li><a href="{adr}" title="{nom}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><span class="vh">SupLingua [[sur||on]] {nom} [[(nouvelle fenêtre)||(new window)]]</span></a></li>' for nom,(adr,ic) in RESEAUX.items())
+    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO2}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français et d'anglais en ligne||Online French and English courses]]</p><ul role="list" class="suivre" aria-label="[[Nos réseaux sociaux||Our social media]]">{suivre}</ul></div>
 {colonne('Se former||Learn', [('francais','Cours de français||French courses'),('anglais',"Cours d'anglais||English courses"),('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
 <div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
     if k in LANDING:
