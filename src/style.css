@@ -159,3 +159,4 @@ img{display:block;max-width:100%;height:auto}.photo{border-radius:16px;width:100
 .centre>.note{margin-inline:auto;text-align:center}
 @media(forced-colors:active){.buts-tcf input:checked+span{outline:4px solid Highlight;outline-offset:-6px}}
 .duo h2+p{margin-top:18px}.vue-tcf{margin-top:32px}.vue-tcf .photo{aspect-ratio:16/9;object-position:50% 25%}@media(max-width:1000px){.vue-tcf{display:none}}
+footer .suivre{margin-top:20px}.reseaux{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 20px}.reseaux a{display:inline-flex;align-items:center;gap:8px;min-height:44px}.reseaux svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

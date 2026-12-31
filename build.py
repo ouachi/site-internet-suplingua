@@ -26,6 +26,9 @@ P = {  # page: (fichiers, titre, description)
  'tcf_irn': ('tcf-irn/index.html||tcf-irn/index.html', "Préparation TCF IRN en ligne : A2, B1, B2 | SupLingua||TCF IRN preparation online: A2, B1, B2 | SupLingua", "Préparez le TCF IRN en ligne : A2 pour la carte pluriannuelle, B1 pour la carte de résident, B2 pour la naturalisation. Bilan gratuit de 15 minutes.||Prepare for the TCF IRN online: A2 for a multi-year permit, B1 for a resident card, B2 for citizenship. Free 15-minute assessment."),
  'merci': ('merci.html||thank-you.html', 'Merci | SupLingua||Thank you | SupLingua', "Suite de votre paiement.||After your payment."),
 }
+RESEAUX = {  # nom : (adresse, dessin de l'icône). Retirer une ligne pour enlever le lien
+ 'Instagram': ('https://www.instagram.com/suplingua/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
+ 'Facebook': ('https://www.facebook.com/share/1AZXbQfy3K/', '<path d="M14 21v-7h3l.6-3.5H14V8.3c0-1.1.5-1.8 1.9-1.8h1.8V3.3S16.5 3 15.2 3C12.4 3 10.5 4.7 10.5 7.7v2.8H7.4V14h3.1v7z"/>')}
 LANDING = ('carte_resident', 'tcf_irn')  # pages pour les réseaux sociaux : hors menu, avec un en-tête réduit
 PRIVE = ('paiement', 'merci', 'carte_resident')  # pages non proposées aux moteurs de recherche
 F, E, EX = 'Français', 'Anglais', 'Préparation à un examen'
@@ -153,7 +156,8 @@ def corps(k, i, apercu=False):
     if k in LANDING:
         h = f'''<a class="saut" href="#contenu">[[Aller au contenu||Skip to content]]</a><header class="tetiere reduit"><a class="logo" href="@accueil">{LOGO1}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><nav aria-label="[[Choix de la langue||Choose a language]]"><ul role="list">{langues}</ul></nav></header>'''
     colonne = lambda titre, pages: f'<nav aria-label="{t(titre)}"><h2>{t(titre)}</h2><ul role="list">' + ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in pages) + '</ul></nav>'
-    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO2}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français et d'anglais en ligne||Online French and English courses]]</p></div>
+    suivre = ''.join(f'<li><a href="{adr}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{nom}<span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a></li>' for nom,(adr,ic) in RESEAUX.items())
+    f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO2}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français et d'anglais en ligne||Online French and English courses]]</p><h2 class="suivre">[[Suivez-nous||Follow us]]</h2><ul role="list" class="reseaux">{suivre}</ul></div>
 {colonne('Se former||Learn', [('francais','Cours de français||French courses'),('anglais',"Cours d'anglais||English courses"),('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
 <div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
     if k in LANDING:
@@ -172,7 +176,7 @@ def url(k, i): return SITE + chemin(k, i).removesuffix('index.html')
 carte = []
 def donnees(k, i, ti, de):
     """Informations lues par Google (schema.org). Uniquement des faits affichés sur le site."""
-    ecole = {'@type': 'EducationalOrganization', '@id': SITE + '#ecole', 'name': 'SupLingua', 'url': SITE, 'logo': SITE + 'images/logo-email.png', 'email': 'support@suplingua.com', 'telephone': WHATSAPP, 'knowsLanguage': ['fr', 'en']}
+    ecole = {'@type': 'EducationalOrganization', '@id': SITE + '#ecole', 'name': 'SupLingua', 'url': SITE, 'logo': SITE + 'images/logo-email.png', 'email': 'support@suplingua.com', 'telephone': WHATSAPP, 'knowsLanguage': ['fr', 'en'], 'sameAs': [a for a,_ in RESEAUX.values() if '/share/' not in a]}
     g = [ecole]
     if k == 'accueil': g.append({'@type': 'WebSite', 'name': 'SupLingua', 'url': url(k, i), 'inLanguage': LANGUES[i][0], 'publisher': {'@id': ecole['@id']}})
     if k in ('francais', 'anglais', 'tcf_irn'): g.append({'@type': 'Course', 'name': ti.split(' | ')[0], 'description': de, 'url': url(k, i), 'inLanguage': 'en' if k == 'anglais' else 'fr', 'provider': {'@id': ecole['@id']}})
