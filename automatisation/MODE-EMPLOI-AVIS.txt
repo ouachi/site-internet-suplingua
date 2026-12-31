@@ -1,0 +1,28 @@
+AVIS DES ÉLÈVES ET DATES D'EXAMEN
+
+INSTALLATION (une seule fois, environ 15 minutes)
+1. Ouvrez votre tableau Google SupLingua (celui des relances, ou un tableau neuf), puis Extensions > Apps Script.
+2. À gauche, à côté de « Fichiers », cliquez sur + puis Script. Nommez-le avis-et-dates.
+3. Remplacez son contenu par celui du fichier avis-et-dates.gs, puis enregistrez.
+4. En haut, choisissez la fonction « installerAvis », cliquez sur Exécuter et acceptez les autorisations.
+   Vous recevez un email avec le lien du questionnaire. Deux onglets apparaissent : « Avis » et « Dates d'examen ».
+5. Cliquez sur Déployer > Nouveau déploiement > roue dentée > Application Web.
+   Exécuter en tant que : Moi. Qui a accès : Tout le monde. Puis Déployer.
+6. Copiez l'adresse qui se termine par /exec et envoyez-la à Claude, qui la mettra dans le site.
+   Cette adresse ne montre que les avis validés et les dates : aucun email, aucune réponse privée.
+
+ESSAI
+7. Ouvrez le lien du questionnaire dans une fenêtre privée et répondez avec un prénom d'essai.
+8. Vérifiez que la ligne arrive dans l'onglet « Avis », puis supprimez-la. Ne publiez jamais un avis d'essai.
+
+À CHAQUE AVIS
+- Vous recevez un email. Dans l'onglet « Avis », colonne « Publier ? », choisissez Oui ou Non.
+- Oui : l'avis apparaît sur le site en 30 minutes environ.
+- Non : écrivez le motif et prévenez l'élève. On refuse une insulte, une information privée ou un faux avis,
+  jamais un avis simplement négatif. Ne corrigez pas le texte de l'élève.
+- Pour retirer un avis : passez « Publier ? » à Non.
+
+LES DATES
+- Onglet « Dates d'examen » : une ligne par session. La page du site suit en 30 minutes environ.
+- Les dates passées disparaissent seules. Le 1er du mois, un email vous rappelle les sites à vérifier.
+- Si toutes les lignes sont passées ou vides, le site affiche les dates d'origine encore valables, sinon un message.

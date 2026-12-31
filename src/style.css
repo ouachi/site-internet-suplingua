@@ -160,3 +160,9 @@ img{display:block;max-width:100%;height:auto}.photo{border-radius:16px;width:100
 @media(forced-colors:active){.buts-tcf input:checked+span{outline:4px solid Highlight;outline-offset:-6px}}
 .duo h2+p{margin-top:18px}.vue-tcf{margin-top:32px}.vue-tcf .photo{aspect-ratio:16/9;object-position:50% 25%}@media(max-width:1000px){.vue-tcf{display:none}}
 .suivre{display:flex;gap:12px;list-style:none;margin:16px 0 0;padding:0}.suivre a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#17457a}.suivre a:hover{background:#eaf1f9}.suivre svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sommaire ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sommaire h2{margin-bottom:24px}nav.sommaire a:not(.btn){display:flex;align-items:center;min-height:52px;padding:10px 18px;border:2px solid color-mix(in srgb,var(--base) 55%,#fff);border-radius:12px;font-weight:600;text-decoration:none}nav.sommaire a:not(.btn):hover{background:var(--clair)}
+.sources{margin:36px 0 12px}.liste{padding-left:22px;margin-bottom:18px}.liste li{padding:6px 0}
+#dates time::first-letter{text-transform:uppercase}#dates time{display:inline-block}#dates th{padding-right:16px}
+.avis ul{list-style:none;padding:0}.avis blockquote{margin:0;white-space:pre-line}.avis .val,.avis .qui{font-weight:700}.avis .quand{font-size:16px}.avis li{align-self:start}.avis li[hidden]{display:none}.avis .acts{margin:24px 0}.avis details p{max-width:70ch}
+@media(max-width:800px){.sommaire ul{grid-template-columns:1fr}}
+.tete>h1+.intro{margin:20px 0 0}#dates b{font-size:18px}

@@ -6,6 +6,7 @@ const WHATSAPP = '33768535446';   // indicatif et numéro, sans + ni espace
 // Programme qui envoie les formulaires par email, placé à côté de ce fichier.
 // On peut le remplacer par l'adresse d'un service (Formspree…).
 const ENVOI = new URL('envoi.php', document.currentScript.src).href;
+const DONNEES = new URL('donnees.php', document.currentScript.src).href;   // avis validés et dates d'examen
 // Liens de paiement Stripe (https://buy.stripe.com/...). Ce sont des liens publics.
 // Ne mettez jamais ici une clé secrète (sk_...).
 const STRIPE = {acompte: '', total: ''};
@@ -249,6 +250,56 @@ const demarre = () => {
     return !premier;
   };
   $$('form').forEach(f => { f.noValidate = true; f.addEventListener('input', e => oublie(e.target)); });
+
+  // ---- Dates d'examen et avis : tableau Google, lu par donnees.php ---------
+  const lang = document.documentElement.lang, fr = lang === 'fr';
+  const el = (nom, texte, props) => Object.assign(document.createElement(nom), texte == null ? {} : {textContent: texte}, props);
+  const jourLu = (iso, o) => new Date(iso + 'T12:00:00Z').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {timeZone: 'UTC', ...o});
+  const vrai = iso => /^\d{4}-\d\d-\d\d$/.test(iso) && !isNaN(new Date(iso + 'T12:00:00Z'));
+  const table = $('#dates'), zones = $$('.avis');
+  const auj = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Paris'});   // aaaa-mm-jj
+  const trie = () => {
+    table.querySelectorAll('tbody tr').forEach(l => { if (l.dataset.jour < auj) l.remove(); });
+    const vide = !table.querySelector('tbody tr');
+    table.hidden = vide; $('#dates-vide').hidden = !vide;
+  };
+  if (table) trie();
+  const montreDates = l => {
+    l = l.filter(d => vrai(d.jour) && d.jour >= auj && d.examen && d.centre).sort((a, b) => a.jour < b.jour ? -1 : 1);
+    if (!l.length) return;   // tableau pas encore rempli : on garde les dates de la page
+    table.tBodies[0].replaceChildren(...l.map(d => {
+      const tr = el('tr'), th = el('th', null, {scope: 'row'}), cel = t => { const c = el('td'); c.dataset.t = t; return c; };
+      tr.dataset.jour = d.jour;
+      th.append(el('time', jourLu(d.jour, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).replace(',', ''), {dateTime: d.jour}), d.heure ? ', ' + d.heure : '');
+      const ex = cel(fr ? 'Examen' : 'Exam'), ce = cel('Centre'), px = cel(fr ? 'Prix' : 'Price'), nom = [d.centre, d.ville].filter(Boolean).join(', ');
+      ex.append(el('b', d.examen));
+      if (/^https:\/\//.test(d.lien)) { const a = el('a', nom, {href: d.lien, target: '_blank', rel: 'noopener'}); a.append(el('span', ' ' + T.fen, {className: 'vh'})); ce.append(a); } else ce.append(nom);
+      px.append(d.prix || (fr ? 'Voir le centre' : 'Ask the centre'));
+      tr.append(th, ex, ce, px);
+      return tr;
+    }));
+    trie();
+  };
+  const montreAvis = l => {
+    l = l.filter(a => a.texte && a.prenom && vrai(a.publie)).sort((a, b) => a.publie < b.publie ? 1 : -1);
+    if (!l.length) return;
+    zones.forEach(z => {
+      const ul = z.querySelector('ul'), b = z.querySelector('button');
+      ul.replaceChildren(...l.map((a, i) => {
+        const li = el('li', null, {className: 'carte claire', hidden: i > 2}), n = Number(a.note);
+        const mois = /^\d{4}-\d\d/.test(a.experience) ? jourLu(a.experience.slice(0, 7) + '-01', {month: 'long', year: 'numeric'}) : '';
+        if (n >= 1 && n <= 5) li.append(el('p', fr ? `Note : ${n} sur 5` : `Rating: ${n} out of 5`, {className: 'val'}));
+        const q = el('blockquote', a.texte); if (/^(fr|en)$/.test(a.langue)) q.lang = a.langue;
+        li.append(q, el('p', [a.prenom, a.formation].filter(Boolean).join(', '), {className: 'qui'}),
+          el('p', (mois ? (fr ? `Formation suivie en ${mois}. ` : `Course taken in ${mois}. `) : '') + (fr ? 'Avis publié le ' : 'Review published on ') + jourLu(a.publie, {day: 'numeric', month: 'long', year: 'numeric'}) + '.', {className: 'quand'}));
+        return li;
+      }));
+      b.hidden = l.length < 4;
+      b.onclick = () => { const li = [...ul.children]; li.forEach(x => x.hidden = false); b.hidden = true; li[3].tabIndex = -1; li[3].focus(); };
+      z.hidden = false;
+    });
+  };
+  if (table || zones.length) fetch(DONNEES).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (table) montreDates(d.dates || []); montreAvis(d.avis || []); }).catch(() => {});
 
   // ---- TCF IRN : objectif choisi par un bouton ou par le lien (?niveau=B1) ---
   if ($('#f-tcf')) {

@@ -17,6 +17,8 @@ P = {  # page: (fichiers, titre, description)
  'francais': ('cours-francais-en-ligne.html||french-courses-online.html', "Cours de français en ligne : TCF, TEF, DELF | SupLingua||Online French courses: TCF, TEF, DELF | SupLingua", "Cours de français en ligne pour vos papiers, votre travail ou vos études. Préparation au TCF, au TEF et au DELF. Testez votre français gratuitement.||Online French courses for your papers, job or studies. Prepare for the TCF, TEF or DELF. Test your French for free."),
  'anglais': ('cours-anglais-en-ligne.html||english-courses-online.html', "Cours d'anglais en ligne : IELTS, TOEFL, TOEIC | SupLingua||Online English courses: IELTS, TOEFL, TOEIC | SupLingua", "Cours d'anglais en ligne pour parler au travail et en voyage, ou préparer l'IELTS, le TOEFL et le TOEIC. Testez votre anglais gratuitement.||Online English courses for work and travel, or to prepare for IELTS, TOEFL and TOEIC. Test your English for free."),
  'demarches': ('francais-carte-resident-nationalite.html||french-resident-card-citizenship.html', 'Niveau de français : carte de résident et nationalité | SupLingua||French level for a resident card or citizenship | SupLingua', "A2, B1 ou B2 : le niveau de français demandé pour la carte de séjour pluriannuelle, la carte de résident et la nationalité, et comment le prouver.||A2, B1 or B2: the level of French required for a multi-year permit, a resident card and citizenship, and how to prove it."),
+ 'guide': ('guide-titre-sejour-nationalite.html||guide-residence-permit-citizenship.html', "Titre de séjour et nationalité : guide 2027 | SupLingua||Residence permit and citizenship guide 2027 | SupLingua", "Carte de séjour, carte de résident, nationalité : étapes, niveau de français, TCF ou TEF IRN, examen civique et pièces du dossier, expliqués simplement.||Residence permit, resident card, French citizenship: steps, French level, TCF or TEF IRN, civic exam and documents, explained simply."),
+ 'dates_tcf': ('dates-tcf-irn-tef-irn-lille.html||tcf-irn-tef-irn-dates-lille.html', "Dates TCF IRN et TEF IRN à Lille | SupLingua||TCF IRN and TEF IRN dates in Lille | SupLingua", "Prochaines dates du TCF IRN et du TEF IRN à Lille et dans le Nord, centres d'examen, prix affichés et conseils pour réserver au bon moment.||Next TCF IRN and TEF IRN dates in Lille and northern France, exam centres, listed prices and advice on when to book."),
  'offres': ('offres.html||courses.html', "Formations en français et en anglais, A1 à C2 | SupLingua||French and English courses, A1 to C2 | SupLingua", "Langue générale, professionnelle, préparation aux examens, cours particuliers et entreprises : comparez nos formations en français et en anglais.||General and professional language, exam preparation, private lessons and company training: compare our French and English courses."),
  'inscription': ('inscription.html||enrol.html', "Inscription et bilan de niveau gratuit | SupLingua||Enrolment and free level assessment | SupLingua", "Cours de français ou d'anglais : demandez votre bilan gratuit de 15 minutes, en visio ou par téléphone, pour définir votre niveau. Sans engagement.||French or English courses: request your free 15-minute assessment, by video call or phone, to find out your level. No obligation."),
  'contact': ('contact.html||contact.html', "Contact : cours de français et d'anglais | SupLingua||Contact us: French and English courses | SupLingua", "Une question sur un cours de français ou d'anglais, un tarif ou un examen ? Écrivez à SupLingua par WhatsApp, par email ou avec le formulaire.||A question about a French or English course, a price or an exam? Contact SupLingua by WhatsApp, email or the form."),
@@ -26,6 +28,23 @@ P = {  # page: (fichiers, titre, description)
  'tcf_irn': ('tcf-irn/index.html||tcf-irn/index.html', "Préparation TCF IRN en ligne : A2, B1, B2 | SupLingua||TCF IRN preparation online: A2, B1, B2 | SupLingua", "Préparez le TCF IRN en ligne : A2 pour la carte pluriannuelle, B1 pour la carte de résident, B2 pour la naturalisation. Bilan gratuit de 15 minutes.||Prepare for the TCF IRN online: A2 for a multi-year permit, B1 for a resident card, B2 for citizenship. Free 15-minute assessment."),
  'merci': ('merci.html||thank-you.html', 'Merci | SupLingua||Thank you | SupLingua', "Suite de votre paiement.||After your payment."),
 }
+# Dates d'examen écrites dans la page. Le tableau Google les remplace dès qu'il est relié (src/donnees.php).
+# jour, heure, examen, ville, centre, prix, lien
+DATES = [
+ ('2027-01-16','14:30','TEF IRN','Dunkerque','NOFI','185 €','https://www.nofiformation.fr/examen-tef-irn-dunkerque'),
+ ('2027-01-25','','TEF IRN','Lille',"LiL'Langues",'185 €','https://lillangues.com/centre-dexamen/test-devaluation-de-francais-tef/'),
+ ('2027-02-08','','TEF IRN','Lille',"LiL'Langues",'185 €','https://lillangues.com/centre-dexamen/test-devaluation-de-francais-tef/'),
+ ('2027-02-18','13:30','TEF IRN','Dunkerque','NOFI','185 €','https://www.nofiformation.fr/examen-tef-irn-dunkerque'),
+]
+MOIS = ('janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(), 'January February March April May June July August September October November December'.split())
+JOURS = ('lundi mardi mercredi jeudi vendredi samedi dimanche'.split(), 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split())
+def date_ligne(d):
+    jour, h, ex, ville, centre, prix, lien = d
+    j = datetime.date.fromisoformat(jour)
+    txt = '||'.join(f'{JOURS[i][j.weekday()]} {j.day} {MOIS[i][j.month-1]} {j.year}' for i in (0,1))
+    return f'<tr data-jour="{jour}"><th scope="row"><time datetime="{jour}">[[{txt}]]</time>{", " + h if h else ""}</th><td data-t="[[Examen||Exam]]"><b>{ex}</b></td><td data-t="[[Centre||Centre]]"><a href="{lien}" target="_blank" rel="noopener">{centre}, {ville}<span class="vh"> [[(nouvelle fenêtre)||(new window)]]</span></a></td><td data-t="[[Prix||Price]]">{prix}</td></tr>'
+# Avis des élèves : la partie reste cachée tant qu'aucun avis n'est validé dans le tableau Google
+AVIS = '''<section class="band avis" hidden><h2>[[Ce que disent nos élèves||What our students say]]</h2><ul class="trois" role="list"></ul><p class="acts"><button type="button" class="btn trait" hidden>[[Voir tous les avis||See all reviews]]</button></p><details><summary>[[D'où viennent ces avis ?||Where do these reviews come from?]]</summary><p>[[Ils viennent du questionnaire envoyé à nos élèves en fin de formation. Avant de publier, nous vérifions que la personne a bien suivi une formation chez nous et qu'elle est d'accord. Nous publions les avis favorables et défavorables, du plus récent au plus ancien, sans modifier le texte et sans contrepartie. Un avis refusé, par exemple parce qu'il contient une insulte, est signalé à son auteur avec le motif. Pour faire retirer votre avis, écrivez à support@suplingua.com.||They come from the questionnaire sent to our students at the end of their course. Before publishing, we check that the person really took a course with us and agrees to publication. We publish favourable and unfavourable reviews, newest first, without changing the text and without offering anything in return. If a review is refused, for example because it contains an insult, its author is told why. To have your review removed, write to support@suplingua.com.]]</p></details></section>'''
 RESEAUX = {  # nom : (adresse, dessin de l'icône). Retirer une ligne pour enlever le lien
  'Instagram': ('https://www.instagram.com/suplingua/', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
  'Facebook': ('https://www.facebook.com/share/1AZXbQfy3K/', '<path fill="currentColor" stroke="none" d="M14 21v-7h3l.6-3.5H14V8.3c0-1.1.5-1.8 1.9-1.8h1.8V3.3S16.5 3 15.2 3C12.4 3 10.5 4.7 10.5 7.7v2.8H7.4V14h3.1v7z"/>')}
@@ -110,7 +129,10 @@ prepare_images()
 def macros(x):
     x = re.sub(r'\{\{photo:([\w-]+)\|(\[\[.*?\]\])?\|(\w*)\|?(\w*)\}\}', photo, x)
     return re.sub(r'\{\{tel:(\w+)\}\}', tel, re.sub(r'\{\{scenes:(\w+)\}\}', scenes, x))
-SRC = {k: macros((S/f'{k}.html').read_text().replace('{{offres}}', ''.join(map(offre, OFF)))) for k in P}
+SRC = {k: macros((S/f'{k}.html').read_text().replace('{{offres}}', ''.join(map(offre, OFF))).replace('{{dates}}', ''.join(map(date_ligne, DATES)))) for k in P}
+for k in ('accueil', 'francais', 'anglais', 'tcf_irn'):
+    assert SRC[k].count('<section class="band nuit fin">') == 1, k
+    SRC[k] = SRC[k].replace('<section class="band nuit fin">', AVIS + '<section class="band nuit fin">')
 
 def traduit(x, i):
     def un(m):
@@ -158,7 +180,7 @@ def corps(k, i, apercu=False):
     colonne = lambda titre, pages: f'<nav aria-label="{t(titre)}"><h2>{t(titre)}</h2><ul role="list">' + ''.join(f'<li><a href="@{p}">{t(x)}</a></li>' for p,x in pages) + '</ul></nav>'
     suivre = ''.join(f'<li><a href="{adr}" title="{nom}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><span class="vh">SupLingua [[sur||on]] {nom} [[(nouvelle fenêtre)||(new window)]]</span></a></li>' for nom,(adr,ic) in RESEAUX.items())
     f = f'''<footer class="nuit"><div><a class="logo" href="@accueil">{LOGO2}<span class="vh">[[SupLingua, accueil||SupLingua, home]]</span></a><p>[[Cours de français et d'anglais en ligne||Online French and English courses]]</p><ul role="list" class="suivre" aria-label="[[Nos réseaux sociaux||Our social media]]">{suivre}</ul></div>
-{colonne('Se former||Learn', [('francais','Cours de français||French courses'),('anglais',"Cours d'anglais||English courses"),('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
+{colonne('Se former||Learn', [('francais','Cours de français||French courses'),('anglais',"Cours d'anglais||English courses"),('demarches','Séjour et nationalité||Residence and citizenship'),('offres','Nos offres||Courses'),('inscription','Test de niveau et inscription||Level test and enrolment')])}{colonne('Informations pratiques||Practical information', [('guide','Guide des démarches||Paperwork guide'),('dates_tcf','Dates du TCF et du TEF IRN||TCF and TEF IRN dates'),('paiement','Paiement||Payment'),('accessibilite','Accessibilité||Accessibility')])}
 <div><h2>[[Nous contacter||Contact us]]</h2><p>WhatsApp[[ :||:]] {WHATSAPP.replace(' ', chr(160))}</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p></div>{whatsapp('wa', '<span class="vh">[[Nous écrire sur ||Message us on ]]</span>WhatsApp')}</footer>'''
     if k in LANDING:
         f = '''<footer class="nuit"><p>[[SupLingua, centre de formation||SupLingua, training centre]]</p><p><a href="mailto:support@suplingua.com">support@suplingua.com</a></p><p><a href="@accessibilite">[[Accessibilité||Accessibility]]</a></p></footer>'''
@@ -182,7 +204,7 @@ def donnees(k, i, ti, de):
     if k in ('francais', 'anglais', 'tcf_irn'): g.append({'@type': 'Course', 'name': ti.split(' | ')[0], 'description': de, 'url': url(k, i), 'inLanguage': 'en' if k == 'anglais' else 'fr', 'provider': {'@id': ecole['@id']}})
     if k != 'accueil': g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'SupLingua', 'item': url('accueil', i)}, {'@type': 'ListItem', 'position': 2, 'name': ti.split(' | ')[0], 'item': url(k, i)}]})
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
-IMG = {'francais': 'cours-francais', 'tcf_irn': 'cours-francais', 'anglais': 'accueil-centre', 'demarches': 'accueil-centre'}
+IMG = {'francais': 'cours-francais', 'tcf_irn': 'cours-francais', 'anglais': 'accueil-centre', 'demarches': 'accueil-centre', 'guide': 'cours-francais'}
 for i,(c,_,dos) in enumerate(LANGUES):
     (O/dos).mkdir(exist_ok=True)
     for k,(_,ti,de) in P.items():
@@ -205,5 +227,5 @@ m = '<meta name="claude:search" content="Site web bilingue de SupLingua, centre 
 (A/'index.html').write_text(doc('fr', 'Site Suplingua', m, '<div id="app"></div>'+mod))
 for f in ('style.css','site.js'):
     for d in (O, A): shutil.copy(S/f, d/f)
-shutil.copy(S/'envoi.php', O/'envoi.php'); shutil.copy(S/'htaccess.txt', O/'.htaccess')
+shutil.copy(S/'envoi.php', O/'envoi.php'); shutil.copy(S/'donnees.php', O/'donnees.php'); shutil.copy(S/'htaccess.txt', O/'.htaccess')
 shutil.copy(O/'logo.svg', A/'logo.svg')
