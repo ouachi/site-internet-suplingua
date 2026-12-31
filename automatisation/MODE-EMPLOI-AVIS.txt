@@ -23,6 +23,6 @@ ESSAI
 - Pour retirer un avis : passez « Publier ? » à Non.
 
 LES DATES
-- Onglet « Dates d'examen » : une ligne par session. La page du site suit en 30 minutes environ.
+- Onglet « Dates d'examen » : une ligne par session, seulement pour un centre dont vous voulez parler. La page du site suit en 30 minutes environ.
 - Les dates passées disparaissent seules. Le 1er du mois, un email vous rappelle les sites à vérifier.
-- Si toutes les lignes sont passées ou vides, le site affiche les dates d'origine encore valables, sinon un message.
+- Sans date à venir, la liste est cachée et la page garde seulement le lien vers la carte officielle.

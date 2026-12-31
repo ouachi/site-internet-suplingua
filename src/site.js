@@ -251,6 +251,18 @@ const demarre = () => {
   };
   $$('form').forEach(f => { f.noValidate = true; f.addEventListener('input', e => oublie(e.target)); });
 
+  // ---- Menu Informations ---------------------------------------------------
+  const ouvre = $('.sous .ouvre');
+  if (ouvre) {
+    const liste = $('#sous-infos'), li = ouvre.parentElement;
+    const met = o => { ouvre.setAttribute('aria-expanded', o); liste.hidden = !o; };
+    ouvre.hidden = false;
+    ouvre.onclick = () => met(liste.hidden);
+    li.addEventListener('keydown', e => { if (e.key === 'Escape' && !liste.hidden) { met(false); ouvre.focus(); } });
+    li.addEventListener('focusout', e => { if (e.relatedTarget && !li.contains(e.relatedTarget)) met(false); });
+    li.closest('header').parentElement.addEventListener('click', e => { if (!li.contains(e.target)) met(false); });
+  }
+
   // ---- Dates d'examen et avis : tableau Google, lu par donnees.php ---------
   const lang = document.documentElement.lang, fr = lang === 'fr';
   const el = (nom, texte, props) => Object.assign(document.createElement(nom), texte == null ? {} : {textContent: texte}, props);
@@ -261,9 +273,10 @@ const demarre = () => {
   const trie = () => {
     table.querySelectorAll('tbody tr').forEach(l => { if (l.dataset.jour < auj) l.remove(); });
     const vide = !table.querySelector('tbody tr');
-    table.hidden = vide; $('#dates-vide').hidden = !vide;
+    $('#s-dates').hidden = vide;
   };
   if (table) trie();
+  $$('[data-fin]').forEach(z => z.hidden = z.dataset.fin < auj);
   const montreDates = l => {
     l = l.filter(d => vrai(d.jour) && d.jour >= auj && d.examen && d.centre).sort((a, b) => a.jour < b.jour ? -1 : 1);
     if (!l.length) return;   // tableau pas encore rempli : on garde les dates de la page

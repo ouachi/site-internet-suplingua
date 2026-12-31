@@ -13,10 +13,7 @@ const Q = {
 };
 const OUI = 'Oui, avec mon prénom, ma note et ma formation';
 const CENTRES = [
-  ["LiL'Langues", 'https://lillangues.com/centre-dexamen/test-devaluation-de-francais-tef/'],
-  ['NOFI Dunkerque', 'https://www.nofiformation.fr/examen-tef-irn-dunkerque'],
-  ['NOFI Lille et Roubaix', 'https://www.nofiformation.fr/examen-tef-irn-lille-roubaix'],
-  ['E2LF (TCF IRN)', 'https://e2lf.fr/tcf-irn-integration-residence-et-nationalite/']
+  ['Carte officielle des centres TCF', 'https://www.france-education-international.fr/centres-d-examen/carte?type-centre=tcf']
 ];
 
 /** À lancer une seule fois : crée les deux onglets, le questionnaire et les rappels. */
@@ -33,14 +30,6 @@ function installerAvis() {
   const d = onglet(F_DATES, COL_DATES);
   d.getRange(2, 1, 500, 1).setNumberFormat('dd/mm/yyyy');
   d.getRange(2, 2, 500, 1).setNumberFormat('@');
-  if (d.getLastRow() < 2) {
-    const j = (m, n) => new Date(2027, m - 1, n, 12), vu = new Date(2026, 11, 31, 12);
-    d.getRange(2, 1, 4, COL_DATES.length).setValues([
-      [j(1, 16), '14:30', 'TEF IRN', 'Dunkerque', 'NOFI', '185 €', CENTRES[1][1], vu],
-      [j(1, 25), '', 'TEF IRN', 'Lille', "LiL'Langues", '185 €', CENTRES[0][1], vu],
-      [j(2, 8), '', 'TEF IRN', 'Lille', "LiL'Langues", '185 €', CENTRES[0][1], vu],
-      [j(2, 18), '13:30', 'TEF IRN', 'Dunkerque', 'NOFI', '185 €', CENTRES[1][1], vu]]);
-  }
   let form;
   if (p.getProperty('formulaire')) form = FormApp.openById(p.getProperty('formulaire'));
   else {
